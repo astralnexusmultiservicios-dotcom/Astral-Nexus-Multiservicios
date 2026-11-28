@@ -335,9 +335,39 @@
                 </div>
             </div>
             <div id="user-info" class="text-xs sm:text-sm text-slate-300 flex items-center gap-1.5 sm:gap-2.5 ml-auto">
-                <!-- Selector de Divisa -->
-                <select id="currency-selector" onchange="window.changeCurrency(this.value)" class="hidden bg-slate-900/90 hover:bg-slate-800 text-emerald-400 font-bold border border-emerald-500/30 rounded-xl px-2.5 py-1.5 text-xs outline-none focus:ring-2 focus:ring-emerald-500/50 transition shadow-inner cursor-pointer">
-                </select>
+                <!-- Selector de Divisa con Bandera y País (Interactivo + Compatible) -->
+                <select id="currency-selector" onchange="window.changeCurrency(this.value)" class="hidden"></select>
+                
+                <div id="custom-currency-widget" class="relative hidden">
+                    <button type="button" onclick="window.toggleCurrencyDropdown(event)" class="bg-slate-900/95 hover:bg-slate-800 text-white font-bold border border-emerald-500/40 hover:border-emerald-400 rounded-xl px-2.5 py-1.5 text-xs outline-none focus:ring-2 focus:ring-emerald-500/50 transition shadow-lg flex items-center gap-2 cursor-pointer">
+                        <img id="active-currency-flag" src="https://flagcdn.com/w80/ni.png" alt="Bandera" class="w-5 h-3.5 object-cover rounded-[3px] border border-white/20 shadow-sm flex-shrink-0" onerror="this.onerror=null;this.src='https://placehold.co/80x60/1e293b/10b981?text=🌐';">
+                        <div class="text-left leading-none hidden xs:block">
+                            <span id="active-currency-country" class="block text-[9px] text-slate-400 font-semibold uppercase tracking-wider">Nicaragua</span>
+                            <span id="active-currency-label" class="block text-xs text-emerald-400 font-extrabold">C$ Córdoba</span>
+                        </div>
+                        <span id="active-currency-symbol-mobile" class="xs:hidden text-emerald-400 font-extrabold text-xs">C$</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
+                    </button>
+
+                    <!-- Menú Desplegable con Banderas, Países y Conversor -->
+                    <div id="currency-dropdown-menu" class="hidden absolute right-0 mt-2 w-72 bg-slate-950/95 backdrop-blur-2xl border border-emerald-500/30 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.85)] z-50 overflow-hidden">
+                        <div class="px-3.5 py-2.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400 flex items-center gap-1.5">
+                                <i data-lucide="globe-2" class="w-3.5 h-3.5"></i> Selecciona tu País / Divisa
+                            </span>
+                            <span class="text-[9px] font-mono text-slate-500">En Vivo</span>
+                        </div>
+                        <div id="currency-dropdown-list" class="max-h-64 overflow-y-auto divide-y divide-slate-800/60 custom-scrollbar p-1.5 space-y-1">
+                            <!-- Opciones inyectadas dinámicamente con bandera y país -->
+                        </div>
+                        <div class="p-2 bg-slate-900/90 border-t border-slate-800">
+                            <button type="button" onclick="window.openCurrencyCalculator()" class="w-full py-2 px-3 bg-gradient-to-r from-emerald-600/20 to-cyan-600/20 hover:from-emerald-600/40 hover:to-cyan-600/40 border border-emerald-500/30 rounded-xl text-xs font-bold text-emerald-300 flex items-center justify-center gap-2 transition">
+                                <i data-lucide="calculator" class="w-3.5 h-3.5"></i> Calculadora de Cambio Rápido
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
                 <span id="user-display-id" class="hidden md:inline-flex items-center font-mono bg-slate-900/90 border border-slate-700/80 px-3 py-1.5 rounded-xl text-xs text-slate-300 shadow-inner max-w-[180px] lg:max-w-xs truncate">No Autenticado</span>
                 <!-- Botón de Admin -->
                 <button id="admin-dashboard-btn" onclick="window.showAdminDashboard()" class="hidden px-3 py-1.5 sm:px-4 sm:py-2 bg-gradient-to-r from-rose-600 via-red-600 to-orange-600 hover:from-rose-500 hover:to-orange-500 rounded-xl text-[11px] sm:text-xs transition font-bold text-white shadow-lg shadow-red-600/30 border border-red-400/40 flex items-center gap-1.5 transform active:scale-95">
@@ -963,6 +993,72 @@
                         <textarea id="new-main-category-image" placeholder="URL de Imagen (Opcional)" class="w-full p-2 rounded-lg bg-gray-700 mt-2 h-10 text-xs"></textarea>
                      </div>
 
+                     <!-- NUEVO: Herramienta Admin - Ajuste Masivo de Precios y Márgenes -->
+                     <details id="bulk-price-tool" class="mb-6 bg-slate-900/80 rounded-xl border border-amber-500/40 shadow-xl overflow-hidden group">
+                        <summary class="p-4 cursor-pointer flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-amber-950/60 via-slate-900 to-slate-900 hover:from-amber-900/50 transition select-none">
+                            <div class="flex items-center gap-2.5">
+                                <div class="p-2 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-400">
+                                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-extrabold text-amber-300 text-sm sm:text-base">⚡ Ajuste Masivo de Precios y Márgenes</h4>
+                                    <p class="text-[11px] text-slate-400">Actualiza precios de venta, márgenes sobre costo o Puntos Nexus en bloque con vista previa</p>
+                                </div>
+                            </div>
+                            <span class="text-[11px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-lg">Abrir / Cerrar</span>
+                        </summary>
+                        <div class="p-4 sm:p-5 border-t border-slate-800 space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                <div>
+                                    <label class="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1 block">Alcance (Dónde aplicar)</label>
+                                    <select id="bulk-price-scope" onchange="window.previewBulkPriceUpdate()" class="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 outline-none">
+                                        <option value="all">🌐 Todo el Catálogo</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1 block">Tipo de Ajuste</label>
+                                    <select id="bulk-price-mode" onchange="window.previewBulkPriceUpdate()" class="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 outline-none">
+                                        <option value="price_inc_pct">📈 Aumentar Precio Venta (%)</option>
+                                        <option value="price_dec_pct">📉 Disminuir Precio Venta (%)</option>
+                                        <option value="price_inc_fixed">➕ Sumar Monto Fijo al Precio</option>
+                                        <option value="price_dec_fixed">➖ Restar Monto Fijo al Precio</option>
+                                        <option value="margin_from_cost">🎯 Calcular Precio = Costo + Margen (%)</option>
+                                        <option value="nexus_inc_pct">⭐ Aumentar Precio Nexus (%)</option>
+                                        <option value="nexus_dec_pct">⭐ Disminuir Precio Nexus (%)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label id="bulk-price-value-label" class="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1 block">Valor (%)</label>
+                                    <input type="number" id="bulk-price-value" step="0.01" min="0" placeholder="Ej: 10" oninput="window.previewBulkPriceUpdate()" class="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-mono focus:border-amber-400 outline-none">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1 block">Redondeo Inteligente</label>
+                                    <select id="bulk-price-rounding" onchange="window.previewBulkPriceUpdate()" class="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 outline-none">
+                                        <option value="none">Exacto (2 decimales)</option>
+                                        <option value="round_int">Entero más cercano</option>
+                                        <option value="ceil_int">Entero hacia arriba</option>
+                                        <option value="ceil_5">Múltiplo de 5 hacia arriba</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Vista previa en vivo -->
+                            <div id="bulk-price-preview-box" class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 text-xs">
+                                <p class="text-slate-500 text-center py-2">Ingresa un valor mayor a 0 para ver la simulación en tiempo real antes de aplicar.</p>
+                            </div>
+
+                            <div class="flex flex-wrap justify-between items-center gap-3 pt-1">
+                                <p class="text-[11px] text-slate-400">
+                                    <i data-lucide="info" class="w-3.5 h-3.5 inline text-amber-400 mr-1"></i>
+                                    Los cambios se guardan en Moneda Base respetando tu tasa de cambio actual.
+                                </p>
+                                <button type="button" id="btn-apply-bulk-price" onclick="window.applyBulkPriceUpdate()" disabled class="px-5 py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-extrabold text-xs rounded-xl shadow-lg transition flex items-center gap-2">
+                                    <i data-lucide="zap" class="w-4 h-4"></i> Aplicar Ajuste Masivo
+                                </button>
+                            </div>
+                        </div>
+                     </details>
+
                      <div id="admin-product-list" class="space-y-6"></div>
                 </div>
 
@@ -986,6 +1082,75 @@
                         <button onclick="window.showGlobalVolumeModal()" class="px-5 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold rounded-xl shadow-[0_0_15px_rgba(59,130,246,0.4)] transition transform hover:-translate-y-0.5 border border-blue-400/20 flex items-center gap-2">
                             <i data-lucide="activity" class="w-5 h-5"></i> Volumen Global de Recargas
                         </button>
+                    </div>
+
+                    <!-- NUEVO: Cierre de Caja Ejecutivo y Resumen Diario -->
+                    <div class="bg-gradient-to-br from-slate-900/95 via-slate-900 to-emerald-950/30 p-5 sm:p-6 rounded-2xl shadow-xl border border-emerald-500/35 mb-8 relative overflow-hidden">
+                        <div class="flex flex-wrap justify-between items-center gap-3 mb-5 pb-4 border-b border-slate-800">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
+                                    <i data-lucide="calculator" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg sm:text-xl font-extrabold text-emerald-300 leading-tight">📊 Cierre de Caja Ejecutivo</h4>
+                                    <p class="text-xs text-slate-400">Balance real de caja, métodos de pago, deudas y ganancia neta por fecha</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="window.setCashCloseDate(0)" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 rounded-lg transition">Hoy</button>
+                                <button type="button" onclick="window.setCashCloseDate(-1)" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 rounded-lg transition">Ayer</button>
+                                <input type="date" id="cash-close-date" onchange="window.renderExecutiveCashClose()" class="p-1.5 px-2.5 rounded-lg bg-slate-950 border border-emerald-500/40 text-white text-xs font-mono outline-none focus:border-emerald-400">
+                                <button type="button" onclick="window.copyCashCloseWhatsApp()" class="px-3.5 py-2 bg-gradient-to-r from-[#25D366] to-[#128C7E] hover:from-[#20bd5a] hover:to-[#0e7266] text-white text-xs font-extrabold rounded-lg shadow-lg transition flex items-center gap-1.5 active:scale-95">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar Corte WhatsApp
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                            <div class="bg-slate-950/70 p-3.5 rounded-xl border border-emerald-500/30">
+                                <p class="text-[10px] text-emerald-300/80 uppercase font-bold tracking-wider">Ingresos Billetera Web</p>
+                                <p id="cc-wallet-income" class="text-lg sm:text-xl font-black text-emerald-400 mt-1">C$ 0.00</p>
+                                <p id="cc-wallet-count" class="text-[10px] text-slate-400 mt-0.5">0 ventas web</p>
+                            </div>
+                            <div class="bg-slate-950/70 p-3.5 rounded-xl border border-cyan-500/30">
+                                <p class="text-[10px] text-cyan-300/80 uppercase font-bold tracking-wider">Efectivo / POS Cobrado</p>
+                                <p id="cc-pos-income" class="text-lg sm:text-xl font-black text-cyan-400 mt-1">C$ 0.00</p>
+                                <p id="cc-pos-count" class="text-[10px] text-slate-400 mt-0.5">0 ventas POS</p>
+                            </div>
+                            <div class="bg-slate-950/70 p-3.5 rounded-xl border border-blue-500/30">
+                                <p class="text-[10px] text-blue-300/80 uppercase font-bold tracking-wider">Abonos de Deuda</p>
+                                <p id="cc-debt-paid" class="text-lg sm:text-xl font-black text-blue-400 mt-1">C$ 0.00</p>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Cobros a cuentas</p>
+                            </div>
+                            <div class="bg-gradient-to-br from-emerald-950/80 to-slate-950 p-3.5 rounded-xl border border-emerald-400/50 shadow-inner">
+                                <p class="text-[10px] text-emerald-200 uppercase font-bold tracking-wider">Ganancia Neta Real</p>
+                                <p id="cc-net-profit" class="text-lg sm:text-xl font-black text-white mt-1">C$ 0.00</p>
+                                <p class="text-[10px] text-emerald-300/80 mt-0.5">Libre de costos y egresos</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs">
+                            <div class="bg-slate-950/50 p-2.5 rounded-lg border border-slate-800 flex flex-col">
+                                <span class="text-[10px] text-slate-400 uppercase font-bold">Total Recaudado</span>
+                                <strong id="cc-total-collected" class="text-white font-mono text-sm mt-0.5">C$ 0.00</strong>
+                            </div>
+                            <div class="bg-slate-950/50 p-2.5 rounded-lg border border-slate-800 flex flex-col">
+                                <span class="text-[10px] text-red-400 uppercase font-bold">Fiado / Deuda Nueva</span>
+                                <strong id="cc-debt-created" class="text-red-400 font-mono text-sm mt-0.5">C$ 0.00</strong>
+                            </div>
+                            <div class="bg-slate-950/50 p-2.5 rounded-lg border border-slate-800 flex flex-col">
+                                <span class="text-[10px] text-amber-400 uppercase font-bold">Reembolsos</span>
+                                <strong id="cc-refunds" class="text-amber-300 font-mono text-sm mt-0.5">C$ 0.00</strong>
+                            </div>
+                            <div class="bg-slate-950/50 p-2.5 rounded-lg border border-slate-800 flex flex-col">
+                                <span class="text-[10px] text-purple-400 uppercase font-bold">Comisiones + Canjes</span>
+                                <strong id="cc-commissions-nexus" class="text-purple-300 font-mono text-sm mt-0.5">C$ 0.00</strong>
+                            </div>
+                            <div class="col-span-2 sm:col-span-1 bg-slate-950/50 p-2.5 rounded-lg border border-yellow-500/30 flex flex-col">
+                                <span class="text-[10px] text-yellow-400 uppercase font-bold">Recargas en Cola</span>
+                                <strong id="cc-pending-recharges" class="text-yellow-300 font-mono text-sm mt-0.5">0 pendientes</strong>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Punto de Venta / Registro Manual -->
@@ -1497,31 +1662,84 @@
 
                     <!-- NUEVA SECCIÓN DE DIVISAS -->
                     <div class="mt-6 p-6 bg-slate-800/60 rounded-xl shadow-xl border border-emerald-900/50 space-y-4">
-                        <h3 class="text-xl font-semibold text-emerald-400 flex items-center gap-2"><i data-lucide="coins" class="w-5 h-5"></i> 💱 Divisas y Tasas de Cambio</h3>
-                        <p class="text-sm text-gray-400">Define las monedas que tus clientes pueden elegir para visualizar los precios. Todos los datos internos se guardarán en tu Moneda Base (Tasa: 1).</p>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-xl font-semibold text-emerald-400 flex items-center gap-2"><i data-lucide="coins" class="w-5 h-5"></i> 💱 Divisas, Países y Tasas de Cambio</h3>
+                            <button type="button" onclick="window.openCurrencyCalculator()" class="px-3 py-1.5 bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/30 rounded-lg text-xs font-bold flex items-center gap-1.5 transition">
+                                <i data-lucide="calculator" class="w-3.5 h-3.5"></i> Probar Conversor
+                            </button>
+                        </div>
+                        <p class="text-sm text-gray-400">Define las monedas que tus clientes pueden elegir con la bandera y el nombre de su país. Todos los datos internos se guardan en tu Moneda Base (Tasa: 1).</p>
                         
                         <div id="admin-currencies-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
                             <!-- Monedas Inyectadas aquí -->
                         </div>
                         
-                        <div class="mt-4 pt-4 border-t border-slate-700 bg-slate-900/40 p-4 rounded-xl border border-slate-700/50">
-                            <h4 class="font-bold text-emerald-300 mb-3 text-sm">Añadir / Editar Divisa</h4>
-                            <div class="flex flex-wrap gap-3 items-end">
+                        <div class="mt-4 pt-4 border-t border-slate-700 bg-slate-900/50 p-4 sm:p-5 rounded-xl border border-slate-700/60 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-bold text-emerald-300 text-sm flex items-center gap-2">
+                                    <i data-lucide="flag" class="w-4 h-4"></i> Añadir / Editar Divisa y Bandera del País
+                                </h4>
+                                <span class="text-[10px] text-slate-400 font-mono">⚡ Plantillas rápidas en 1 clic:</span>
+                            </div>
+
+                            <!-- IDEA ÚTIL: Botones de autocompletado rápido de países con su URL de bandera oficial -->
+                            <div class="flex flex-wrap gap-1.5 pb-2 border-b border-slate-800">
+                                <button type="button" onclick="window.fillCurrencyPreset('Nicaragua', 'Córdoba', 'C$', 'https://flagcdn.com/w80/ni.png', 1)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg text-[11px] text-slate-200 flex items-center gap-1.5 transition">
+                                    <img src="https://flagcdn.com/w40/ni.png" class="w-4 h-3 object-cover rounded-[2px]"> Nicaragua (C$)
+                                </button>
+                                <button type="button" onclick="window.fillCurrencyPreset('Estados Unidos', 'Dólar USD', '$', 'https://flagcdn.com/w80/us.png', 37)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg text-[11px] text-slate-200 flex items-center gap-1.5 transition">
+                                    <img src="https://flagcdn.com/w40/us.png" class="w-4 h-3 object-cover rounded-[2px]"> EE.UU. ($)
+                                </button>
+                                <button type="button" onclick="window.fillCurrencyPreset('Costa Rica', 'Colón', '₡', 'https://flagcdn.com/w80/cr.png', 0.072)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg text-[11px] text-slate-200 flex items-center gap-1.5 transition">
+                                    <img src="https://flagcdn.com/w40/cr.png" class="w-4 h-3 object-cover rounded-[2px]"> Costa Rica (₡)
+                                </button>
+                                <button type="button" onclick="window.fillCurrencyPreset('Honduras', 'Lempira', 'L', 'https://flagcdn.com/w80/hn.png', 1.48)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg text-[11px] text-slate-200 flex items-center gap-1.5 transition">
+                                    <img src="https://flagcdn.com/w40/hn.png" class="w-4 h-3 object-cover rounded-[2px]"> Honduras (L)
+                                </button>
+                                <button type="button" onclick="window.fillCurrencyPreset('Guatemala', 'Quetzal', 'Q', 'https://flagcdn.com/w80/gt.png', 4.75)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg text-[11px] text-slate-200 flex items-center gap-1.5 transition">
+                                    <img src="https://flagcdn.com/w40/gt.png" class="w-4 h-3 object-cover rounded-[2px]"> Guatemala (Q)
+                                </button>
+                                <button type="button" onclick="window.fillCurrencyPreset('México', 'Peso Mexicano', 'MX$', 'https://flagcdn.com/w80/mx.png', 1.85)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg text-[11px] text-slate-200 flex items-center gap-1.5 transition">
+                                    <img src="https://flagcdn.com/w40/mx.png" class="w-4 h-3 object-cover rounded-[2px]"> México (MX$)
+                                </button>
+                                <button type="button" onclick="window.fillCurrencyPreset('Unión Europea', 'Euro', '€', 'https://flagcdn.com/w80/eu.png', 39.5)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg text-[11px] text-slate-200 flex items-center gap-1.5 transition">
+                                    <img src="https://flagcdn.com/w40/eu.png" class="w-4 h-3 object-cover rounded-[2px]"> Europa (€)
+                                </button>
+                                <button type="button" onclick="window.fillCurrencyPreset('Colombia', 'Peso Colombiano', 'COP$', 'https://flagcdn.com/w80/co.png', 0.009)" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg text-[11px] text-slate-200 flex items-center gap-1.5 transition">
+                                    <img src="https://flagcdn.com/w40/co.png" class="w-4 h-3 object-cover rounded-[2px]"> Colombia (COP)
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
                                 <input type="hidden" id="currency-edit-id">
-                                <div class="flex-grow min-w-[150px]">
+                                <div>
+                                    <label class="text-[10px] uppercase text-gray-400 font-bold mb-1 block">País / Región</label>
+                                    <input type="text" id="currency-country" placeholder="Ej: Nicaragua" class="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-sm focus:border-emerald-500 outline-none">
+                                </div>
+                                <div>
                                     <label class="text-[10px] uppercase text-gray-400 font-bold mb-1 block">Nombre Moneda</label>
-                                    <input type="text" id="currency-name" placeholder="Ej: Dólar" class="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-sm focus:border-emerald-500 outline-none">
+                                    <input type="text" id="currency-name" placeholder="Ej: Córdoba" class="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-sm focus:border-emerald-500 outline-none">
                                 </div>
-                                <div class="w-24">
+                                <div>
                                     <label class="text-[10px] uppercase text-gray-400 font-bold mb-1 block">Símbolo</label>
-                                    <input type="text" id="currency-symbol" placeholder="Ej: $" class="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-sm focus:border-emerald-500 outline-none">
+                                    <input type="text" id="currency-symbol" placeholder="Ej: C$" class="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-sm focus:border-emerald-500 outline-none">
                                 </div>
-                                <div class="w-32">
-                                    <label class="text-[10px] uppercase text-gray-400 font-bold mb-1 block">Equivale a (C$)</label>
-                                    <input type="number" id="currency-rate" placeholder="Ej: 37" class="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-sm focus:border-emerald-500 outline-none" step="0.01">
+                                <div>
+                                    <label class="text-[10px] uppercase text-gray-400 font-bold mb-1 block">Equivale a (Base)</label>
+                                    <input type="number" id="currency-rate" placeholder="Ej: 37" class="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-sm focus:border-emerald-500 outline-none" step="0.0001">
                                 </div>
-                                <button onclick="window.saveCurrency()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-lg font-bold text-sm shadow-lg shadow-emerald-900/30 transition flex items-center gap-1"><i data-lucide="save" class="w-4 h-4"></i> Guardar</button>
-                                <button onclick="window.resetCurrencyForm()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2.5 rounded-lg font-bold text-sm transition">Cancelar</button>
+                                <div>
+                                    <label class="text-[10px] uppercase text-gray-400 font-bold mb-1 block">URL de la Bandera</label>
+                                    <div class="flex items-center gap-2">
+                                        <img id="currency-flag-preview" src="https://flagcdn.com/w80/ni.png" alt="Preview" class="w-9 h-7 object-cover rounded border border-slate-600 bg-slate-950 flex-shrink-0" onerror="this.onerror=null;this.src='https://placehold.co/80x60/1e293b/10b981?text=FLAG';">
+                                        <input type="url" id="currency-flag-url" oninput="window.updateCurrencyFlagPreview(this.value)" placeholder="https://flagcdn.com/w80/ni.png" class="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-emerald-500 outline-none font-mono">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-end gap-2 pt-2">
+                                <button onclick="window.resetCurrencyForm()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2.5 rounded-lg font-bold text-xs sm:text-sm transition">Limpiar / Cancelar</button>
+                                <button onclick="window.saveCurrency()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-lg font-bold text-xs sm:text-sm shadow-lg shadow-emerald-900/30 transition flex items-center gap-1.5"><i data-lucide="save" class="w-4 h-4"></i> Guardar Divisa</button>
                             </div>
                         </div>
                     </div>
@@ -2109,6 +2327,50 @@
         </div>
     </div>
 
+    <!-- NUEVO MODAL: Calculadora y Conversor Interactivo de Divisas por País -->
+    <div id="currency-calculator-modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-[95] p-4 backdrop-blur-md">
+        <div class="bg-slate-900 border border-emerald-500/40 rounded-3xl max-w-md w-full p-6 shadow-[0_0_50px_rgba(16,185,129,0.25)] relative overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-44 h-44 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="flex justify-between items-center mb-5 pb-3 border-b border-slate-800 relative z-10">
+                <div class="flex items-center gap-2.5">
+                    <div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
+                        <i data-lucide="calculator" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-white leading-tight">Conversor de Divisas</h3>
+                        <p class="text-[11px] text-slate-400">Calcula el cambio exacto según el país</p>
+                    </div>
+                </div>
+                <button type="button" onclick="window.closeCurrencyCalculator()" class="text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 p-2 rounded-xl transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 relative z-10">
+                <div>
+                    <label class="text-[11px] text-slate-400 font-bold uppercase tracking-wider mb-1.5 block">Monto a convertir</label>
+                    <input type="number" id="calc-input-amount" value="100" oninput="window.updateCurrencyCalculator()" class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 text-white font-mono text-lg font-bold outline-none transition" min="0" step="any">
+                </div>
+
+                <div>
+                    <label class="text-[11px] text-slate-400 font-bold uppercase tracking-wider mb-1.5 block">Moneda de Origen (País)</label>
+                    <select id="calc-from-currency" onchange="window.updateCurrencyCalculator()" class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 text-white text-sm font-semibold outline-none cursor-pointer">
+                    </select>
+                </div>
+
+                <div class="pt-2">
+                    <p class="text-[11px] text-emerald-400 font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                        <i data-lucide="arrow-down-circle" class="w-3.5 h-3.5"></i> Equivalencia en todos los países disponibles:
+                    </p>
+                    <div id="calc-results-list" class="space-y-2 max-h-56 overflow-y-auto pr-1 custom-scrollbar">
+                        <!-- Resultados con bandera y país -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>
 
 <!-- Firebase Imports -->
@@ -2620,11 +2882,20 @@
         document.getElementById('confirm-modal-title').textContent = title;
         document.getElementById('confirm-modal-message').innerHTML = message;
         confirmCallback = onConfirm;
+        const confirmBtn = document.getElementById('confirm-modal-confirm-btn');
+        if (confirmBtn) {
+            confirmBtn.disabled = false;
+            confirmBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
         document.getElementById('app-confirm-modal').classList.remove('hidden');
         document.getElementById('app-confirm-modal').classList.add('flex');
     };
     const hideConfirmModal = () => {
-        document.getElementById('app-confirm-modal').classList.add('hidden');
+        const modal = document.getElementById('app-confirm-modal');
+        if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
         confirmCallback = null;
     };
     window.showImageViewer = (imagesJson, startIndex = 0) => {
@@ -2750,6 +3021,7 @@
         });
         if(tabName === 'products') window.renderAdminProductManagement();
         if(tabName === 'users') window.renderUserList();
+        if(tabName === 'sales') window.renderExecutiveCashClose();
         if(tabName === 'orders') window.renderAdminOrders();
         if(tabName === 'recharges') window.renderAdminRechargesHistory();
         if(tabName === 'payments') window.renderAdminPaymentMethods();
@@ -5764,7 +6036,414 @@
         const prodRender = renderCategoryBlock(productsCatalog.catalog);
         productContainer.innerHTML = prodRender.html;
 
+        if (window.populateBulkPriceScopes) window.populateBulkPriceScopes();
         lucide.createIcons();
+    };
+
+    // --- NUEVO: HERRAMIENTA ADMIN - AJUSTE MASIVO DE PRECIOS Y MÁRGENES ---
+    window.populateBulkPriceScopes = () => {
+        const select = document.getElementById('bulk-price-scope');
+        if (!select || !productsCatalog || !productsCatalog.catalog) return;
+
+        const prevVal = select.value || 'all';
+        let optionsHtml = `<option value="all">🌐 Todo el Catálogo</option>`;
+
+        productsCatalog.catalog.forEach(mainCat => {
+            const totalInMain = (mainCat.subcategories || []).reduce((acc, s) => acc + (s.products || []).length, 0);
+            optionsHtml += `<option value="main::${mainCat.key}">📁 ${mainCat.title} (${totalInMain} prod.)</option>`;
+            (mainCat.subcategories || []).forEach(subCat => {
+                const count = (subCat.products || []).length;
+                optionsHtml += `<option value="sub::${mainCat.key}::${subCat.key}">&nbsp;&nbsp;&nbsp;↳ ${mainCat.title} › ${subCat.title} (${count})</option>`;
+            });
+        });
+
+        select.innerHTML = optionsHtml;
+        if (Array.from(select.options).some(o => o.value === prevVal)) {
+            select.value = prevVal;
+        }
+        window.previewBulkPriceUpdate();
+    };
+
+    window.getBulkTargetProducts = (catalogObj, scopeValue) => {
+        const targets = [];
+        if (!catalogObj || !catalogObj.catalog) return targets;
+
+        catalogObj.catalog.forEach(mainCat => {
+            if (scopeValue.startsWith('main::') && mainCat.key !== scopeValue.slice(6)) return;
+            (mainCat.subcategories || []).forEach(subCat => {
+                if (scopeValue.startsWith('sub::')) {
+                    const parts = scopeValue.split('::');
+                    if (mainCat.key !== parts[1] || subCat.key !== parts[2]) return;
+                }
+                (subCat.products || []).forEach(prod => {
+                    targets.push({ prod, mainTitle: mainCat.title, subTitle: subCat.title });
+                });
+            });
+        });
+        return targets;
+    };
+
+    window.computeBulkAdjustedValue = (prod, mode, inputVal, rounding, rate) => {
+        const isNexusMode = mode === 'nexus_inc_pct' || mode === 'nexus_dec_pct';
+        const oldVal = isNexusMode ? (parseFloat(prod.priceNexus) || 0) : (parseFloat(prod.price) || 0);
+
+        // Para modo Nexus, solo ajustamos productos que ya tengan precio Nexus configurado
+        if (isNexusMode && oldVal <= 0) {
+            return { changed: false, isNexusMode, oldVal, newVal: oldVal };
+        }
+
+        // Trabajamos en la divisa visual para que montos fijos y redondeos coincidan con lo que ve el admin
+        const oldVisual = isNexusMode ? oldVal : (oldVal / rate);
+        const costVisual = (parseFloat(prod.cost) || 0) / rate;
+        let newVisual = oldVisual;
+
+        if (mode === 'price_inc_pct' || mode === 'nexus_inc_pct') {
+            newVisual = oldVisual * (1 + inputVal / 100);
+        } else if (mode === 'price_dec_pct' || mode === 'nexus_dec_pct') {
+            newVisual = Math.max(0, oldVisual * (1 - inputVal / 100));
+        } else if (mode === 'price_inc_fixed') {
+            newVisual = oldVisual + inputVal;
+        } else if (mode === 'price_dec_fixed') {
+            newVisual = Math.max(0, oldVisual - inputVal);
+        } else if (mode === 'margin_from_cost') {
+            if (costVisual <= 0) {
+                return { changed: false, isNexusMode: false, oldVal, newVal: oldVal };
+            }
+            newVisual = costVisual * (1 + inputVal / 100);
+        }
+
+        // Aplicar redondeo inteligente en la unidad visual
+        if (rounding === 'round_int') {
+            newVisual = Math.round(newVisual);
+        } else if (rounding === 'ceil_int') {
+            newVisual = Math.ceil(newVisual);
+        } else if (rounding === 'ceil_5') {
+            newVisual = Math.ceil(newVisual / 5) * 5;
+        } else {
+            newVisual = Math.round(newVisual * 100) / 100;
+        }
+
+        const newBase = isNexusMode ? newVisual : Math.max(0, Math.round((newVisual * rate) * 10000) / 10000);
+        const changed = Math.abs(newBase - oldVal) > 0.0001;
+        return { changed, isNexusMode, oldVal, newVal: newBase };
+    };
+
+    window.previewBulkPriceUpdate = () => {
+        const scope = document.getElementById('bulk-price-scope')?.value || 'all';
+        const mode = document.getElementById('bulk-price-mode')?.value || 'price_inc_pct';
+        const inputVal = parseFloat(document.getElementById('bulk-price-value')?.value);
+        const rounding = document.getElementById('bulk-price-rounding')?.value || 'none';
+        const previewBox = document.getElementById('bulk-price-preview-box');
+        const applyBtn = document.getElementById('btn-apply-bulk-price');
+        const valueLabel = document.getElementById('bulk-price-value-label');
+
+        const currency = currenciesData.find(c => c.id === window.currentSelectedCurrency) || { symbol: adminConfig.currencySymbol || 'C$', rate: 1 };
+        const rate = currency.rate || 1;
+
+        if (valueLabel) {
+            if (mode === 'price_inc_fixed' || mode === 'price_dec_fixed') {
+                valueLabel.textContent = `Monto Fijo (${currency.symbol})`;
+            } else if (mode === 'margin_from_cost') {
+                valueLabel.textContent = `Margen sobre Costo (%)`;
+            } else {
+                valueLabel.textContent = `Porcentaje (%)`;
+            }
+        }
+
+        if (!previewBox || !applyBtn) return;
+
+        if (isNaN(inputVal) || inputVal <= 0) {
+            applyBtn.disabled = true;
+            previewBox.innerHTML = `<p class="text-slate-500 text-center py-2">Ingresa un valor mayor a 0 para ver la simulación en tiempo real antes de aplicar.</p>`;
+            return;
+        }
+
+        const targets = window.getBulkTargetProducts(productsCatalog, scope);
+        const changes = [];
+
+        targets.forEach(({ prod, subTitle }) => {
+            const res = window.computeBulkAdjustedValue(prod, mode, inputVal, rounding, rate);
+            if (res.changed) {
+                changes.push({ name: prod.name, subTitle, ...res });
+            }
+        });
+
+        if (changes.length === 0) {
+            applyBtn.disabled = true;
+            const hint = mode === 'margin_from_cost'
+                ? 'Asegúrate de que los productos seleccionados tengan un Costo Unitario mayor a 0.'
+                : (mode.startsWith('nexus_') ? 'Ningún producto en este alcance tiene Precio Nexus mayor a 0.' : 'No se detectaron cambios con los parámetros actuales.');
+            previewBox.innerHTML = `<p class="text-amber-400 text-center py-2">${hint}</p>`;
+            return;
+        }
+
+        applyBtn.disabled = false;
+        const sample = changes.slice(0, 8);
+        const rowsHtml = sample.map(c => {
+            const oldTxt = c.isNexusMode ? formatNexus(c.oldVal) : formatCS(c.oldVal);
+            const newTxt = c.isNexusMode ? formatNexus(c.newVal) : formatCS(c.newVal);
+            const diff = c.newVal - c.oldVal;
+            const diffClass = diff >= 0 ? 'text-emerald-400' : 'text-rose-400';
+            const diffSign = diff >= 0 ? '+' : '';
+            const diffTxt = c.isNexusMode ? `${diffSign}${diff.toFixed(2)} Pts` : `${diffSign}${formatCS(diff)}`;
+            return `
+                <tr class="border-b border-slate-800/70 last:border-0">
+                    <td class="py-1.5 pr-2 text-white font-semibold truncate max-w-[180px]" title="${c.name.replace(/"/g, '&quot;')}">${c.name} <span class="text-[10px] text-slate-500">(${c.subTitle})</span></td>
+                    <td class="py-1.5 px-2 text-right font-mono text-slate-400">${oldTxt}</td>
+                    <td class="py-1.5 px-2 text-center text-amber-400">→</td>
+                    <td class="py-1.5 px-2 text-right font-mono font-bold text-white">${newTxt}</td>
+                    <td class="py-1.5 pl-2 text-right font-mono font-bold ${diffClass}">${diffTxt}</td>
+                </tr>
+            `;
+        }).join('');
+
+        previewBox.innerHTML = `
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2 pb-2 border-b border-slate-800">
+                <span class="text-amber-300 font-bold">Vista Previa: se actualizarán <strong class="text-white">${changes.length}</strong> producto(s)</span>
+                ${changes.length > 8 ? `<span class="text-[10px] text-slate-400">Mostrando los primeros 8 de ${changes.length}</span>` : ''}
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-[11px]">
+                    <thead>
+                        <tr class="text-slate-500 uppercase text-[9px] border-b border-slate-800">
+                            <th class="text-left pb-1">Producto</th>
+                            <th class="text-right pb-1">Actual</th>
+                            <th class="text-center pb-1"></th>
+                            <th class="text-right pb-1">Nuevo</th>
+                            <th class="text-right pb-1">Dif.</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                </table>
+            </div>
+        `;
+    };
+
+    window.applyBulkPriceUpdate = () => {
+        const scope = document.getElementById('bulk-price-scope')?.value || 'all';
+        const mode = document.getElementById('bulk-price-mode')?.value || 'price_inc_pct';
+        const inputVal = parseFloat(document.getElementById('bulk-price-value')?.value);
+        const rounding = document.getElementById('bulk-price-rounding')?.value || 'none';
+
+        if (isNaN(inputVal) || inputVal <= 0) {
+            window.showModal("Valor Inválido", "Ingresa un número mayor a 0 para aplicar el ajuste masivo.");
+            return;
+        }
+
+        const currency = currenciesData.find(c => c.id === window.currentSelectedCurrency) || { rate: 1 };
+        const rate = currency.rate || 1;
+        const previewTargets = window.getBulkTargetProducts(productsCatalog, scope);
+        let affectedCount = 0;
+
+        previewTargets.forEach(({ prod }) => {
+            const res = window.computeBulkAdjustedValue(prod, mode, inputVal, rounding, rate);
+            if (res.changed) affectedCount++;
+        });
+
+        if (affectedCount === 0) {
+            window.showModal("Sin Cambios", "No hay productos elegibles para actualizar con esta configuración.");
+            return;
+        }
+
+        window.showConfirmModal(
+            "Confirmar Ajuste Masivo",
+            `¿Estás seguro de actualizar el precio de <strong>${affectedCount} producto(s)</strong> de forma masiva?<br><br><span class="text-xs text-amber-300">Los nuevos precios se reflejarán inmediatamente en la tienda para todos los clientes.</span>`,
+            async () => {
+                try {
+                    const newCatalog = JSON.parse(JSON.stringify(productsCatalog));
+                    const liveTargets = window.getBulkTargetProducts(newCatalog, scope);
+                    let updated = 0;
+
+                    liveTargets.forEach(({ prod }) => {
+                        const res = window.computeBulkAdjustedValue(prod, mode, inputVal, rounding, rate);
+                        if (res.changed) {
+                            if (res.isNexusMode) {
+                                prod.priceNexus = res.newVal;
+                            } else {
+                                prod.price = res.newVal;
+                            }
+                            updated++;
+                        }
+                    });
+
+                    await setDoc(doc(db, COLLECTIONS.PRODUCTS, 'catalog'), newCatalog);
+                    document.getElementById('bulk-price-value').value = '';
+                    window.previewBulkPriceUpdate();
+                    window.showModal("¡Precios Actualizados!", `Se actualizaron exitosamente <strong>${updated} producto(s)</strong> en el catálogo.`);
+                } catch (e) {
+                    window.showModal("Error", "No se pudo aplicar el ajuste masivo: " + e.message);
+                }
+            }
+        );
+    };
+
+    // --- NUEVO: HERRAMIENTA ADMIN - CIERRE DE CAJA EJECUTIVO ---
+    const formatLocalDateInput = (dateObj) => {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+    };
+
+    window.setCashCloseDate = (offsetDays = 0) => {
+        const input = document.getElementById('cash-close-date');
+        if (!input) return;
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        input.value = formatLocalDateInput(d);
+        window.renderExecutiveCashClose();
+    };
+
+    window.calculateExecutiveCashCloseData = () => {
+        const input = document.getElementById('cash-close-date');
+        let dateStr = input ? input.value : '';
+        if (!dateStr) {
+            dateStr = formatLocalDateInput(new Date());
+            if (input) input.value = dateStr;
+        }
+
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const start = new Date(y, m - 1, d, 0, 0, 0, 0);
+        const end = new Date(y, m - 1, d, 23, 59, 59, 999);
+
+        let walletIncome = 0, walletCount = 0;
+        let posIncome = 0, posCount = 0;
+        let debtPaid = 0, debtCreated = 0;
+        let refundsCS = 0, commissionsCS = 0, nexusRedemptionCost = 0;
+        let grossSalesProfit = 0;
+        let pendingRechargesGlobal = 0;
+
+        (purchaseHistoryData || []).forEach(tx => {
+            if (tx.status === 'anulada') return;
+
+            // Contar recargas manuales pendientes activas (global para no cerrar caja sin atenderlas)
+            if (tx.type === 'COMPRA' && tx.items) {
+                Object.values(tx.items).forEach(it => {
+                    if (it.requiresPlayerInfo && it.itemStatus === 'pending') {
+                        pendingRechargesGlobal++;
+                    }
+                });
+            }
+
+            if (!tx.timestamp || !tx.timestamp.seconds) return;
+            const txDate = new Date(tx.timestamp.seconds * 1000);
+            if (txDate < start || txDate > end) return;
+
+            if (tx.type === 'COMPRA') {
+                const isNexus = tx.paymentMethod === 'PUNTOS_NEXUS';
+                const isWallet = tx.paymentMethod === 'FONDOS' || tx.paymentMethod === 'FONDOS_SEGURO';
+
+                if (!isNexus) {
+                    if (isWallet) {
+                        walletIncome += (tx.totalCS || 0);
+                        walletCount++;
+                    } else {
+                        // Efectivo / POS: contar lo realmente pagado sin sumar el vuelto entregado
+                        const paidNet = Math.min(tx.amountPaidCS || 0, tx.totalCS || 0);
+                        posIncome += paidNet;
+                        posCount++;
+                    }
+                }
+
+                if (tx.items) {
+                    Object.values(tx.items).forEach(item => {
+                        if (item.itemStatus === 'rejected') return;
+                        const qty = item.quantity || 1;
+                        const cost = item.cost || 0;
+                        const price = item.price || 0;
+                        if (isNexus) {
+                            nexusRedemptionCost += (cost * qty);
+                        } else {
+                            grossSalesProfit += (price - cost) * qty;
+                        }
+                    });
+                } else if (!isNexus) {
+                    grossSalesProfit += (tx.subtotalCS || 0) * 0.3;
+                }
+
+                if (tx.isDebt && (tx.remainingDebtCS || 0) > 0) {
+                    debtCreated += (tx.remainingDebtCS || 0);
+                }
+            } else if (tx.type === 'CANJE') {
+                nexusRedemptionCost += (tx.costCS || 0);
+            } else if (tx.type === 'DEBT_PAYMENT') {
+                debtPaid += (tx.amount || 0);
+            } else if (tx.type === 'DEBT_ADDED') {
+                debtCreated += (tx.amount || 0);
+            } else if (tx.type === 'REEMBOLSO_RECARGA') {
+                refundsCS += (tx.amount || 0);
+            } else if (tx.type === 'SORTEO_REEMBOLSO' && tx.currency !== 'nexus') {
+                refundsCS += (tx.amount || 0);
+            } else if (tx.type === 'COMISION_REFERIDO') {
+                commissionsCS += (tx.amount || 0);
+            }
+        });
+
+        const totalCollected = walletIncome + posIncome + debtPaid;
+        const netProfit = grossSalesProfit - nexusRedemptionCost - commissionsCS;
+
+        return {
+            dateStr,
+            walletIncome,
+            walletCount,
+            posIncome,
+            posCount,
+            debtPaid,
+            debtCreated,
+            refundsCS,
+            commissionsCS,
+            nexusRedemptionCost,
+            totalCollected,
+            netProfit,
+            pendingRechargesGlobal
+        };
+    };
+
+    window.renderExecutiveCashClose = () => {
+        const elWallet = document.getElementById('cc-wallet-income');
+        if (!elWallet) return;
+
+        const data = window.calculateExecutiveCashCloseData();
+
+        elWallet.textContent = formatCS(data.walletIncome);
+        document.getElementById('cc-wallet-count').textContent = `${data.walletCount} venta(s) web`;
+        document.getElementById('cc-pos-income').textContent = formatCS(data.posIncome);
+        document.getElementById('cc-pos-count').textContent = `${data.posCount} venta(s) POS`;
+        document.getElementById('cc-debt-paid').textContent = formatCS(data.debtPaid);
+
+        const profitEl = document.getElementById('cc-net-profit');
+        profitEl.textContent = formatCS(data.netProfit);
+        profitEl.className = `text-lg sm:text-xl font-black mt-1 ${data.netProfit >= 0 ? 'text-emerald-300' : 'text-rose-400'}`;
+
+        document.getElementById('cc-total-collected').textContent = formatCS(data.totalCollected);
+        document.getElementById('cc-debt-created').textContent = formatCS(data.debtCreated);
+        document.getElementById('cc-refunds').textContent = formatCS(data.refundsCS);
+        document.getElementById('cc-commissions-nexus').textContent = formatCS(data.commissionsCS + data.nexusRedemptionCost);
+        document.getElementById('cc-pending-recharges').textContent = data.pendingRechargesGlobal === 1 ? '1 pendiente' : `${data.pendingRechargesGlobal} pendientes`;
+
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    };
+
+    window.copyCashCloseWhatsApp = () => {
+        const data = window.calculateExecutiveCashCloseData();
+        const appName = adminConfig.appName || 'Astral Nexus';
+        const reportText = [
+            `📊 *CIERRE DE CAJA - ${appName}*`,
+            `📅 Fecha: *${data.dateStr}*`,
+            `━━━━━━━━━━━━━━━━━━`,
+            `💳 Billetera Web (${data.walletCount}): *${formatCS(data.walletIncome)}*`,
+            `💵 Efectivo / POS (${data.posCount}): *${formatCS(data.posIncome)}*`,
+            `📥 Abonos de Deuda: *${formatCS(data.debtPaid)}*`,
+            `💰 *TOTAL RECAUDADO:* *${formatCS(data.totalCollected)}*`,
+            `━━━━━━━━━━━━━━━━━━`,
+            `📈 *Ganancia Neta Real:* *${formatCS(data.netProfit)}*`,
+            `🧾 Deuda / Fiado Nuevo: ${formatCS(data.debtCreated)}`,
+            `↩️ Reembolsos del Día: ${formatCS(data.refundsCS)}`,
+            `🤝 Comisiones + Canjes Nexus: ${formatCS(data.commissionsCS + data.nexusRedemptionCost)}`,
+            `⚡ Recargas Pendientes en Cola: *${data.pendingRechargesGlobal}*`
+        ].join('\n');
+
+        window.copyText(reportText);
     };
 
     window.addNewMainCategory = async (type) => {
@@ -6136,22 +6815,47 @@
         lucide.createIcons();
     };
 
+    // Bloqueo en memoria por pedido para evitar ejecuciones simultáneas (doble/triple toque)
+    window.activeOrderLocks = window.activeOrderLocks || new Set();
+
     window.processPendingOrder = (txId, cartKey, action) => {
+        const lockKey = `${txId}_${cartKey}`;
+        if (window.activeOrderLocks.has(lockKey)) return;
+
         const tx = purchaseHistoryData.find(t => t.id === txId);
         if (!tx) return;
-        const item = tx.items[cartKey];
-        if (!item) return;
+        const item = tx.items ? tx.items[cartKey] : null;
+        if (!item || item.itemStatus !== 'pending') return;
 
         if (action === 'complete') {
             window.showConfirmModal("Confirmar Recarga", `¿Confirmas que ya has enviado la recarga a la cuenta <strong>${item.playerInfo?.id}</strong> (${item.playerInfo?.name})?`, async () => {
+                if (window.activeOrderLocks.has(lockKey)) return;
+                window.activeOrderLocks.add(lockKey);
                 try {
-                    const txRef = doc(db, COLLECTIONS.PURCHASE_HISTORY_COLLECTION, txId);
-                    await updateDoc(txRef, {
-                        [`items.${cartKey}.itemStatus`]: 'completed',
-                        [`items.${cartKey}.completedAt`]: serverTimestamp()
+                    await runTransaction(db, async (t) => {
+                        const txRef = doc(db, COLLECTIONS.PURCHASE_HISTORY_COLLECTION, txId);
+                        const txDoc = await t.get(txRef);
+                        if (!txDoc.exists()) throw new Error("El pedido original ya no existe.");
+
+                        const txData = txDoc.data();
+                        if (txData.status === 'anulada') throw new Error("Esta transacción fue anulada.");
+
+                        const liveItem = txData.items ? txData.items[cartKey] : null;
+                        if (!liveItem || liveItem.itemStatus !== 'pending') {
+                            throw new Error("Este pedido ya fue completado o cancelado previamente.");
+                        }
+
+                        t.update(txRef, {
+                            [`items.${cartKey}.itemStatus`]: 'completed',
+                            [`items.${cartKey}.completedAt`]: serverTimestamp()
+                        });
                     });
                     window.showModal("Éxito", "El pedido ha sido marcado como completado y el cliente será notificado.");
-                } catch(e) { window.showModal("Error", e.message); }
+                } catch(e) {
+                    window.showModal("Aviso", e.message);
+                } finally {
+                    window.activeOrderLocks.delete(lockKey);
+                }
             });
         } else if (action === 'reject') {
             const isNexusPurchase = tx.paymentMethod === 'PUNTOS_NEXUS';
@@ -6170,7 +6874,7 @@
 
             const promptHtml = `
                 <p class="mb-4 text-gray-300">¿Rechazar este pedido y devolver automáticamente <strong>${isNexusPurchase ? formatNexus(nexusRefundAmount) : formatCS(refundAmount)}</strong> al saldo del cliente?</p>
-                ${pointsToSubtract > 0 ? `<p class="mb-4 text-xs text-yellow-400 font-bold">⚠️️ También se le descontarán ${formatNexus(pointsToSubtract)} del saldo de puntos Nexus ganados.</p>` : ''}
+                ${pointsToSubtract > 0 ? `<p class="mb-4 text-xs text-yellow-400 font-bold">⚠ También se le descontarán ${formatNexus(pointsToSubtract)} del saldo de puntos Nexus ganados.</p>` : ''}
                 <div class="mt-2 text-left">
                     <label class="text-xs text-red-400 font-bold uppercase mb-1 block">Motivo del rechazo (Visible para el cliente)</label>
                     <textarea id="reject-reason-input" class="w-full p-2 rounded-lg bg-gray-900 text-white border border-gray-700 focus:border-red-500 focus:outline-none placeholder-gray-500" rows="3" placeholder="Ej: ID incorrecto, región de la cuenta no coincide, etc..."></textarea>
@@ -6178,13 +6882,28 @@
             `;
 
             window.showConfirmModal("Rechazar y Reembolsar", promptHtml, async () => {
+                if (window.activeOrderLocks.has(lockKey)) return;
+                window.activeOrderLocks.add(lockKey);
+
                 const reasonInput = document.getElementById('reject-reason-input');
                 const reasonText = reasonInput ? reasonInput.value.trim() : '';
 
                 try {
                     await runTransaction(db, async (t) => {
+                        // 1. TODAS LAS LECTURAS PRIMERO (Validación atómica contra doble reembolso)
                         const txRef = doc(db, COLLECTIONS.PURCHASE_HISTORY_COLLECTION, txId);
-                        const userRef = doc(db, COLLECTIONS.USER_PROFILE(tx.userId));
+                        const txDoc = await t.get(txRef);
+                        if (!txDoc.exists()) throw new Error("El pedido original no existe.");
+
+                        const txData = txDoc.data();
+                        if (txData.status === 'anulada') throw new Error("Esta transacción ya fue anulada.");
+
+                        const liveItem = txData.items ? txData.items[cartKey] : null;
+                        if (!liveItem || liveItem.itemStatus !== 'pending') {
+                            throw new Error("Este pedido ya fue procesado o reembolsado anteriormente.");
+                        }
+
+                        const userRef = doc(db, COLLECTIONS.USER_PROFILE(txData.userId));
                         const catalogRef = doc(db, COLLECTIONS.PRODUCTS, 'catalog');
                         
                         const userDoc = await t.get(userRef);
@@ -6192,24 +6911,34 @@
 
                         if (!userDoc.exists()) throw new Error("Usuario no encontrado");
 
+                        const liveIsNexus = txData.paymentMethod === 'PUNTOS_NEXUS';
+                        const liveIvaRate = txData.ivaPercentage !== undefined ? txData.ivaPercentage : (adminConfig.ivaPercentage || 0);
+                        const liveItemSubtotal = (liveItem.price || 0) * (liveItem.quantity || 1);
+                        const liveRefundAmount = liveIsNexus ? 0 : liveItemSubtotal * (1 + (liveIvaRate / 100));
+                        const liveNexusRefund = liveIsNexus ? ((liveItem.priceNexus || liveItem.cost || 0) * (liveItem.quantity || 1)) : 0;
+                        const liveTxSubtotal = txData.subtotalCS || 0;
+                        const livePointsToSubtract = (!liveIsNexus && liveTxSubtotal > 0)
+                            ? ((liveItemSubtotal / liveTxSubtotal) * (txData.nexusEarned || 0))
+                            : 0;
+
                         const currentFunds = userDoc.data().fundsCS || 0;
                         const currentNexus = userDoc.data().nexusPoints || 0;
 
-                        // Restituir inventario y reducir vendidos en el catálogo
+                        // 2. TODAS LAS ESCRITURAS DESPUÉS DE COMPLETAR LAS LECTURAS
                         let catalogData = null;
                         if (catalogDoc.exists()) {
                             catalogData = catalogDoc.data();
                             let catalogUpdated = false;
-                            const originalProductId = item.originalProductId || item.id;
+                            const originalProductId = liveItem.originalProductId || liveItem.id;
                             
                             for (const mainCat of catalogData.catalog) {
                                 if (mainCat.subcategories) {
                                     for (const subCat of mainCat.subcategories) {
                                         const product = subCat.products.find(p => p.id === originalProductId);
                                         if (product) {
-                                            product.totalSold = Math.max(0, (product.totalSold || 0) - item.quantity);
+                                            product.totalSold = Math.max(0, (product.totalSold || 0) - (liveItem.quantity || 1));
                                             if (!product.unlimited && product.availableCodes === undefined) {
-                                                product.inventory = (product.inventory || 0) + item.quantity;
+                                                product.inventory = (product.inventory || 0) + (liveItem.quantity || 1);
                                             }
                                             catalogUpdated = true;
                                         }
@@ -6221,15 +6950,14 @@
                             }
                         }
 
-                        // Calcular devolucion correcta (Nexus o Dinero)
                         let newFunds = currentFunds;
                         let newNexus = currentNexus;
                         
-                        if (isNexusPurchase) {
-                            newNexus += nexusRefundAmount;
+                        if (liveIsNexus) {
+                            newNexus += liveNexusRefund;
                         } else {
-                            newFunds += refundAmount;
-                            newNexus = Math.max(0, currentNexus - pointsToSubtract);
+                            newFunds += liveRefundAmount;
+                            newNexus = Math.max(0, currentNexus - livePointsToSubtract);
                         }
 
                         t.update(userRef, { 
@@ -6244,50 +6972,61 @@
                             [`items.${cartKey}.rejectReason`]: reasonText || 'No especificado por el administrador'
                         });
 
-                        // Guardar historial del reembolso para los reportes
+                        // Guardar historial del reembolso para los reportes (1 solo recibo atómico)
                         const refundLogRef = doc(collection(db, COLLECTIONS.PURCHASE_HISTORY_COLLECTION));
                         t.set(refundLogRef, {
                             type: 'REEMBOLSO_RECARGA',
-                            userId: tx.userId,
-                            amount: refundAmount,
-                            pointsRemoved: pointsToSubtract,
-                            pointsRefunded: nexusRefundAmount,
+                            userId: txData.userId,
+                            amount: liveRefundAmount,
+                            pointsRemoved: livePointsToSubtract,
+                            pointsRefunded: liveNexusRefund,
                             refTransactionId: txId,
-                            itemName: item.name,
+                            refCartKey: cartKey,
+                            itemName: liveItem.name,
                             reason: reasonText,
                             timestamp: serverTimestamp()
                         });
                     });
                     window.showModal("Reembolso Exitoso", "El pedido ha sido rechazado, se acreditó la devolución y se ajustaron los puntos del cliente.");
-                } catch(e) { window.showModal("Error", e.message); }
+                } catch(e) {
+                    window.showModal("Aviso", e.message);
+                } finally {
+                    window.activeOrderLocks.delete(lockKey);
+                }
             });
         }
     };
 
-    /* NUEVA FUNCIÓN: Cancelar Pedido Pendiente (Cliente) */
+    /* FUNCIÓN BLINDADA: Cancelar Pedido Pendiente (Cliente) - Evita reembolsos múltiples */
     window.clientCancelPendingItem = (txId, cartKey) => {
+        const lockKey = `${txId}_${cartKey}`;
+        if (window.activeOrderLocks.has(lockKey)) return;
+
         const tx = purchaseHistoryData.find(t => t.id === txId);
         if (!tx) return;
-        const item = tx.items[cartKey];
+        const item = tx.items ? tx.items[cartKey] : null;
         if (!item || item.itemStatus !== 'pending') return;
 
         window.showConfirmModal("Cancelar Pedido", "¿Estás seguro de que deseas cancelar esta recarga?<br><br>Se te devolverá el saldo o los puntos de este artículo automáticamente a tu billetera y el pedido dejará de estar en cola.", async () => {
-            try {
-                const isNexusPurchase = tx.paymentMethod === 'PUNTOS_NEXUS';
-                const ivaRate = adminConfig.ivaPercentage || 0;
-                
-                const refundAmount = isNexusPurchase ? 0 : (item.price * item.quantity) * (1 + (ivaRate / 100));
-                const nexusRefundAmount = isNexusPurchase ? (item.priceNexus || item.cost || 0) * item.quantity : 0;
-                
-                const subtotalTransaction = tx.subtotalCS || 0;
-                const itemSubtotal = (item.price * item.quantity) || 0;
-                const pointsToSubtract = (!isNexusPurchase && subtotalTransaction > 0) 
-                    ? ((itemSubtotal / subtotalTransaction) * (tx.nexusEarned || 0)) 
-                    : 0;
+            if (window.activeOrderLocks.has(lockKey)) return;
+            window.activeOrderLocks.add(lockKey);
 
+            try {
                 await runTransaction(db, async (t) => {
+                    // 1. TODAS LAS LECTURAS PRIMERO (Validación atómica en el servidor)
                     const txRef = doc(db, COLLECTIONS.PURCHASE_HISTORY_COLLECTION, txId);
-                    const userRef = doc(db, COLLECTIONS.USER_PROFILE(tx.userId));
+                    const txDoc = await t.get(txRef);
+                    if (!txDoc.exists()) throw new Error("El pedido original no existe.");
+
+                    const txData = txDoc.data();
+                    if (txData.status === 'anulada') throw new Error("Esta orden ya fue anulada.");
+
+                    const liveItem = txData.items ? txData.items[cartKey] : null;
+                    if (!liveItem || liveItem.itemStatus !== 'pending') {
+                        throw new Error("Este pedido ya fue procesado o cancelado previamente.");
+                    }
+
+                    const userRef = doc(db, COLLECTIONS.USER_PROFILE(txData.userId));
                     const catalogRef = doc(db, COLLECTIONS.PRODUCTS, 'catalog');
                     
                     const userDoc = await t.get(userRef);
@@ -6295,23 +7034,36 @@
 
                     if (!userDoc.exists()) throw new Error("Usuario no encontrado");
 
+                    const isNexusPurchase = txData.paymentMethod === 'PUNTOS_NEXUS';
+                    const ivaRate = txData.ivaPercentage !== undefined ? txData.ivaPercentage : (adminConfig.ivaPercentage || 0);
+                    const itemSubtotal = (liveItem.price || 0) * (liveItem.quantity || 1);
+                    
+                    const refundAmount = isNexusPurchase ? 0 : itemSubtotal * (1 + (ivaRate / 100));
+                    const nexusRefundAmount = isNexusPurchase ? ((liveItem.priceNexus || liveItem.cost || 0) * (liveItem.quantity || 1)) : 0;
+                    
+                    const subtotalTransaction = txData.subtotalCS || 0;
+                    const pointsToSubtract = (!isNexusPurchase && subtotalTransaction > 0) 
+                        ? ((itemSubtotal / subtotalTransaction) * (txData.nexusEarned || 0)) 
+                        : 0;
+
                     const currentFunds = userDoc.data().fundsCS || 0;
                     const currentNexus = userDoc.data().nexusPoints || 0;
 
+                    // 2. TODAS LAS ESCRITURAS DESPUÉS DE COMPLETAR LAS LECTURAS
                     let catalogData = null;
                     if (catalogDoc.exists()) {
                         catalogData = catalogDoc.data();
                         let catalogUpdated = false;
-                        const originalProductId = item.originalProductId || item.id;
+                        const originalProductId = liveItem.originalProductId || liveItem.id;
                         
                         for (const mainCat of catalogData.catalog) {
                             if (mainCat.subcategories) {
                                 for (const subCat of mainCat.subcategories) {
                                     const product = subCat.products.find(p => p.id === originalProductId);
                                     if (product) {
-                                        product.totalSold = Math.max(0, (product.totalSold || 0) - item.quantity);
+                                        product.totalSold = Math.max(0, (product.totalSold || 0) - (liveItem.quantity || 1));
                                         if (!product.unlimited && product.availableCodes === undefined) {
-                                            product.inventory = (product.inventory || 0) + item.quantity;
+                                            product.inventory = (product.inventory || 0) + (liveItem.quantity || 1);
                                         }
                                         catalogUpdated = true;
                                     }
@@ -6347,19 +7099,22 @@
                     const refundLogRef = doc(collection(db, COLLECTIONS.PURCHASE_HISTORY_COLLECTION));
                     t.set(refundLogRef, {
                         type: 'REEMBOLSO_RECARGA',
-                        userId: tx.userId,
+                        userId: txData.userId,
                         amount: refundAmount,
                         pointsRemoved: pointsToSubtract,
                         pointsRefunded: nexusRefundAmount,
                         refTransactionId: txId,
-                        itemName: item.name,
+                        refCartKey: cartKey,
+                        itemName: liveItem.name,
                         reason: 'Cancelado por el cliente',
                         timestamp: serverTimestamp()
                     });
                 });
-                window.showModal("¡Pedido Cancelado!", "Has cancelado la recarga exitosamente y se te ha devuelto tu saldo automáticamente.");
+                window.showModal("¡Pedido Cancelado!", "Has cancelado la recarga exitosamente y se te ha devuelto tu saldo o puntos automáticamente.");
             } catch(e) {
-                window.showModal("Error", "No se pudo cancelar el pedido: " + e.message);
+                window.showModal("Aviso", e.message);
+            } finally {
+                window.activeOrderLocks.delete(lockKey);
             }
         });
     };
@@ -6795,11 +7550,20 @@
 
         try {
             await runTransaction(db, async (transaction) => {
+                // 1. TODAS LAS LECTURAS (READS) PRIMERO
                 const userRef = doc(db, COLLECTIONS.USER_PROFILE(posClient.id));
                 const catalogRef = doc(db, COLLECTIONS.PRODUCTS, 'catalog');
                 const userDoc = await transaction.get(userRef);
                 const catalogDoc = await transaction.get(catalogRef);
-                
+                if (!userDoc.exists()) throw new Error("Cliente no encontrado");
+
+                let sponsorDoc = null;
+                if (adminConfig.referralsEnabled !== false && userDoc.data().referredBy) {
+                    const sRef = doc(db, COLLECTIONS.USER_PROFILE(userDoc.data().referredBy));
+                    sponsorDoc = await transaction.get(sRef);
+                }
+
+                // 2. TODAS LAS ESCRITURAS (WRITES) DESPUÉS DE COMPLETAR LAS LECTURAS
                 const currentDebt = userDoc.data().debtCS || 0;
                 const currentNexus = userDoc.data().nexusPoints || 0;
                 
@@ -6827,13 +7591,6 @@
                     if (catalogUpdated) {
                         transaction.set(catalogRef, catalogData);
                     }
-                }
-
-                // Generar comisión si aplica
-                let sponsorDoc = null;
-                if (adminConfig.referralsEnabled !== false && userDoc.data().referredBy) {
-                    const sRef = doc(db, COLLECTIONS.USER_PROFILE(userDoc.data().referredBy));
-                    sponsorDoc = await transaction.get(sRef);
                 }
 
                 transaction.update(userRef, { 
@@ -7078,6 +7835,7 @@
         
         try {
             await runTransaction(db, async (transaction) => {
+                 // 1. TODAS LAS LECTURAS (READS) PRIMERO
                  const userRef = doc(db, COLLECTIONS.USER_PROFILE(pastPurchaseClient.id));
                  const catalogRef = doc(db, COLLECTIONS.PRODUCTS, 'catalog');
                  const userDoc = await transaction.get(userRef);
@@ -7085,6 +7843,13 @@
                  
                  if (!userDoc.exists()) throw new Error("Usuario no existe");
 
+                 let sponsorDoc = null;
+                 if (!isNexus && adminConfig.referralsEnabled !== false && userDoc.data().referredBy) {
+                     const sRef = doc(db, COLLECTIONS.USER_PROFILE(userDoc.data().referredBy));
+                     sponsorDoc = await transaction.get(sRef);
+                 }
+
+                 // 2. TODAS LAS ESCRITURAS (WRITES) DESPUÉS DE COMPLETAR LAS LECTURAS
                  const currentDebt = userDoc.data().debtCS || 0;
                  const currentNexus = userDoc.data().nexusPoints || 0;
                  
@@ -7170,12 +7935,7 @@
                      const debt = Math.max(0, total - received);
                      const nexusEarned = adminConfig.nexusEnabled ? parseFloat((taxBase / adminConfig.nexusValueInCS).toFixed(2)) : 0;
 
-                     // Referral Commission
-                     let sponsorDoc = null;
-                     if (adminConfig.referralsEnabled !== false && userDoc.data().referredBy) {
-                         const sRef = doc(db, COLLECTIONS.USER_PROFILE(userDoc.data().referredBy));
-                         sponsorDoc = await transaction.get(sRef);
-                     }
+                     // Referral Commission (sponsorDoc ya fue leído al inicio de la transacción)
                      if (sponsorDoc && sponsorDoc.exists()) {
                          const commPercent = adminConfig.referralCommissionPercent !== undefined ? adminConfig.referralCommissionPercent : 3;
                          const commissionAmount = taxBase * (commPercent / 100);
@@ -7870,10 +8630,12 @@
                     const entryRef = doc(db, COLLECTIONS.RAFFLE_ENTRIES, entryId);
                     const raffleRef = doc(db, COLLECTIONS.RAFFLES_COLLECTION, raffleId);
                     
+                    const entryDoc = await t.get(entryRef);
                     const userDoc = await t.get(userRef);
                     const raffleDoc = await t.get(raffleRef);
 
-                    if(!userDoc.exists()) throw "Usuario no existe";
+                    if(!entryDoc.exists()) throw new Error("Este participante ya fue reembolsado.");
+                    if(!userDoc.exists()) throw new Error("Usuario no existe");
                     
                     const field = costType === 'nexus' ? 'nexusPoints' : 'fundsCS';
                     t.update(userRef, { [field]: (userDoc.data()[field] || 0) + amount });
@@ -8865,6 +9627,7 @@
                  const relatedSnaps = await getDocs(historyQuery);
                  
                  await runTransaction(db, async (transaction) => {
+                     // 1. TODAS LAS LECTURAS (READS) PRIMERO (Requisito obligatorio de Firestore)
                      const tDoc = await transaction.get(tRef);
                      if (!tDoc.exists()) throw "Transacción no encontrada";
                      const tData = tDoc.data();
@@ -8873,27 +9636,53 @@
                      const userRef = doc(db, COLLECTIONS.USER_PROFILE(tData.userId));
                      const userDoc = await transaction.get(userRef);
                      if (!userDoc.exists()) throw "Usuario no encontrado";
-                     
-                     // Revert Commissions if any
-                     for (const snap of relatedSnaps.docs) {
-                         const d = snap.data();
-                         if (d.type === 'COMISION_REFERIDO' && d.status !== 'anulada') {
-                             const sRef = doc(db, COLLECTIONS.USER_PROFILE(d.userId));
-                             const sDoc = await transaction.get(sRef);
-                             if (sDoc.exists()) {
-                                 const sData = sDoc.data();
-                                 const newFunds = Math.max(0, (sData.fundsCS || 0) - d.amount);
-                                 transaction.update(sRef, { 
-                                     fundsCS: newFunds,
-                                     totalCommissionsEarned: Math.max(0, (sData.totalCommissionsEarned || 0) - d.amount)
-                                 });
-                                 transaction.update(snap.ref, { status: 'anulada', voidedAt: serverTimestamp() });
-                             }
-                         }
-                     }
 
                      const catalogRef = doc(db, COLLECTIONS.PRODUCTS, 'catalog');
                      const catalogDoc = await transaction.get(catalogRef);
+
+                     // Leer perfiles de patrocinadores con comisiones pendientes de revertir
+                     const sponsorAggMap = {};
+                     const commissionRefsToVoid = [];
+                     for (const snap of relatedSnaps.docs) {
+                         const d = snap.data();
+                         if (d.type === 'COMISION_REFERIDO' && d.status !== 'anulada') {
+                             if (!sponsorAggMap[d.userId]) {
+                                 const sRef = doc(db, COLLECTIONS.USER_PROFILE(d.userId));
+                                 const sDoc = await transaction.get(sRef);
+                                 if (sDoc.exists()) {
+                                     sponsorAggMap[d.userId] = {
+                                         sRef,
+                                         sData: sDoc.data(),
+                                         totalAmount: 0
+                                     };
+                                 }
+                             }
+                             if (sponsorAggMap[d.userId]) {
+                                 sponsorAggMap[d.userId].totalAmount += (d.amount || 0);
+                             }
+                             commissionRefsToVoid.push(snap.ref);
+                         }
+                     }
+
+                     // Leer el código promocional antes de escribir si aplica
+                     let codeRef = null;
+                     let codeDoc = null;
+                     if (tData.type === 'CANJE_CODIGO_REGALO' && tData.codeStr) {
+                         codeRef = doc(db, COLLECTIONS.PROMO_CODES, tData.codeStr);
+                         codeDoc = await transaction.get(codeRef);
+                     }
+
+                     // 2. TODAS LAS ESCRITURAS (WRITES) DESPUÉS DE COMPLETAR LAS LECTURAS
+                     for (const sponsorId in sponsorAggMap) {
+                         const { sRef, sData, totalAmount } = sponsorAggMap[sponsorId];
+                         transaction.update(sRef, {
+                             fundsCS: Math.max(0, (sData.fundsCS || 0) - totalAmount),
+                             totalCommissionsEarned: Math.max(0, (sData.totalCommissionsEarned || 0) - totalAmount)
+                         });
+                     }
+                     for (const ref of commissionRefsToVoid) {
+                         transaction.update(ref, { status: 'anulada', voidedAt: serverTimestamp() });
+                     }
                      
                      const currentFunds = userDoc.data().fundsCS || 0;
                      const currentDebt = userDoc.data().debtCS || 0;
@@ -8989,18 +9778,14 @@
                          }
 
                          // Reactivar el código para que pueda volver a usarse si fue un error
-                         if (tData.codeStr) {
-                             const codeRef = doc(db, COLLECTIONS.PROMO_CODES, tData.codeStr);
-                             const codeDoc = await transaction.get(codeRef);
-                             if (codeDoc.exists()) {
-                                 transaction.update(codeRef, {
-                                     status: 'active',
-                                     usedById: null,
-                                     usedByEmail: null,
-                                     usedAt: null,
-                                     updatedAt: serverTimestamp()
-                                 });
-                             }
+                         if (codeRef && codeDoc && codeDoc.exists()) {
+                             transaction.update(codeRef, {
+                                 status: 'active',
+                                 usedById: null,
+                                 usedByEmail: null,
+                                 usedAt: null,
+                                 updatedAt: serverTimestamp()
+                             });
                          }
                      }
                      
@@ -9435,18 +10220,43 @@
         // NUEVO: Sincronización Global de Divisas
         const unsubCurrencies = onSnapshot(collection(db, COLLECTIONS.CURRENCIES), async (snapshot) => {
             if (snapshot.empty) {
-                // Iniciar la base de datos de monedas por defecto (Córdoba y Dólar)
-                await setDoc(doc(db, COLLECTIONS.CURRENCIES, 'base'), { name: 'Córdoba', symbol: adminConfig.currencySymbol || 'C$', rate: 1, isBase: true });
-                await setDoc(doc(db, COLLECTIONS.CURRENCIES, 'usd'), { name: 'Dólar', symbol: '$', rate: 37, isBase: false });
+                // Iniciar la base de datos de monedas por defecto (Córdoba de Nicaragua y Dólar de EE.UU. con sus banderas)
+                await setDoc(doc(db, COLLECTIONS.CURRENCIES, 'base'), { 
+                    name: 'Córdoba', 
+                    country: 'Nicaragua', 
+                    symbol: adminConfig.currencySymbol || 'C$', 
+                    rate: 1, 
+                    flagUrl: 'https://flagcdn.com/w80/ni.png',
+                    isBase: true 
+                });
+                await setDoc(doc(db, COLLECTIONS.CURRENCIES, 'usd'), { 
+                    name: 'Dólar USD', 
+                    country: 'Estados Unidos', 
+                    symbol: '$', 
+                    rate: 37, 
+                    flagUrl: 'https://flagcdn.com/w80/us.png',
+                    isBase: false 
+                });
                 return;
             }
             
-            currenciesData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            currenciesData = snapshot.docs.map(docSnap => {
+                const data = docSnap.data();
+                // Respaldo automático de país y bandera para monedas antiguas que no tenían estos campos
+                const defaultCountry = data.country || (data.isBase || data.symbol === 'C$' ? 'Nicaragua' : (data.symbol === '$' ? 'Estados Unidos' : 'Internacional'));
+                const defaultFlag = data.flagUrl || (data.isBase || data.symbol === 'C$' ? 'https://flagcdn.com/w80/ni.png' : (data.symbol === '$' ? 'https://flagcdn.com/w80/us.png' : 'https://flagcdn.com/w80/un.png'));
+                return { 
+                    id: docSnap.id, 
+                    ...data,
+                    country: defaultCountry,
+                    flagUrl: defaultFlag
+                };
+            });
             
-            // Renderizar Selector del Cliente
+            // Renderizar Selector del Cliente (nativo oculto + widget visual con banderas)
             const selector = document.getElementById('currency-selector');
             if (selector) {
-                selector.innerHTML = currenciesData.map(c => `<option value="${c.id}">${c.symbol} - ${c.name}</option>`).join('');
+                selector.innerHTML = currenciesData.map(c => `<option value="${c.id}">${c.symbol} - ${c.name} (${c.country})</option>`).join('');
                 
                 // Tratar de recordar la última moneda que el cliente usó
                 const saved = localStorage.getItem('astral_nexus_preferred_currency');
@@ -9458,8 +10268,9 @@
                     window.currentSelectedCurrency = baseCur ? baseCur.id : 'base';
                     selector.value = window.currentSelectedCurrency;
                 }
-                selector.classList.remove('hidden');
             }
+
+            if (window.renderCustomCurrencySelector) window.renderCustomCurrencySelector();
 
             // Renderizar en Panel Admin
             if (document.getElementById('admin-dashboard-view') && !document.getElementById('admin-dashboard-view').classList.contains('hidden')) {
@@ -9547,6 +10358,9 @@
             
             const activeTab = document.querySelector('.sales-history-tab-active')?.dataset.period || 'day';
             window.changeSalesHistoryView(activeTab);
+            if (!document.getElementById('content-admin-sales').classList.contains('hidden') && window.renderExecutiveCashClose) {
+                window.renderExecutiveCashClose();
+            }
             
             if (!document.getElementById('content-admin-orders').classList.contains('hidden')) {
                 window.renderAdminOrders();
@@ -9776,6 +10590,7 @@
                     if (!codeDoc.exists()) throw new Error("El código no existe en la base de datos.");
                     
                     const currentData = codeDoc.data();
+                    if (currentData.status !== 'redeemed') throw new Error("Este código ya fue anulado o aún no ha sido canjeado.");
                     const userId = currentData.usedById;
                     
                     if (userId) {
@@ -10428,9 +11243,155 @@
     };
 
     // --- FUNCIONES GESTIÓN DE DIVISAS (ADMIN Y CLIENTE) ---
+    window.renderCustomCurrencySelector = () => {
+        const widget = document.getElementById('custom-currency-widget');
+        const listEl = document.getElementById('currency-dropdown-list');
+        if (!widget || !listEl || !currenciesData || currenciesData.length === 0) return;
+
+        widget.classList.remove('hidden');
+
+        const activeCur = currenciesData.find(c => c.id === window.currentSelectedCurrency) || currenciesData.find(c => c.isBase) || currenciesData[0];
+        const baseCur = currenciesData.find(c => c.isBase) || { symbol: adminConfig.currencySymbol || 'C$', name: 'Base' };
+
+        if (activeCur) {
+            const flagEl = document.getElementById('active-currency-flag');
+            const countryEl = document.getElementById('active-currency-country');
+            const labelEl = document.getElementById('active-currency-label');
+            const mobileSymEl = document.getElementById('active-currency-symbol-mobile');
+
+            if (flagEl) flagEl.src = activeCur.flagUrl || 'https://flagcdn.com/w80/ni.png';
+            if (countryEl) countryEl.textContent = activeCur.country || 'País';
+            if (labelEl) labelEl.textContent = `${activeCur.symbol} ${activeCur.name}`;
+            if (mobileSymEl) mobileSymEl.textContent = activeCur.symbol;
+        }
+
+        listEl.innerHTML = currenciesData.map(c => {
+            const isSelected = c.id === (activeCur ? activeCur.id : '');
+            const rateText = c.isBase ? 'Moneda Principal' : `1 ${c.symbol} = ${c.rate} ${baseCur.symbol}`;
+            return `
+                <button type="button" onclick="window.selectCurrencyFromDropdown('${c.id}')" class="w-full p-2.5 rounded-xl flex items-center justify-between gap-2.5 text-left transition ${isSelected ? 'bg-emerald-500/20 border border-emerald-500/50 text-white' : 'hover:bg-slate-800/80 text-slate-300 border border-transparent'}">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img src="${c.flagUrl || 'https://flagcdn.com/w80/un.png'}" alt="${c.country}" class="w-7 h-5 object-cover rounded border border-white/20 shadow-sm flex-shrink-0" onerror="this.onerror=null;this.src='https://placehold.co/80x60/1e293b/10b981?text=FLAG';">
+                        <div class="truncate">
+                            <p class="text-xs font-extrabold text-white flex items-center gap-1.5">
+                                <span>${c.country || 'Internacional'}</span>
+                                <span class="text-[10px] font-mono px-1.5 py-0.2 bg-slate-900 text-emerald-400 rounded border border-emerald-500/30">${c.symbol}</span>
+                            </p>
+                            <p class="text-[10px] text-slate-400 truncate">${c.name} • <span class="font-mono text-slate-300">${rateText}</span></p>
+                        </div>
+                    </div>
+                    ${isSelected ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>' : ''}
+                </button>
+            `;
+        }).join('');
+
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    };
+
+    window.toggleCurrencyDropdown = (event) => {
+        if (event) event.stopPropagation();
+        const menu = document.getElementById('currency-dropdown-menu');
+        if (!menu) return;
+        menu.classList.toggle('hidden');
+    };
+
+    window.selectCurrencyFromDropdown = (id) => {
+        const menu = document.getElementById('currency-dropdown-menu');
+        if (menu) menu.classList.add('hidden');
+        const selector = document.getElementById('currency-selector');
+        if (selector) selector.value = id;
+        window.changeCurrency(id);
+    };
+
+    // Cerrar el menú de divisas al hacer clic fuera
+    document.addEventListener('click', (e) => {
+        const widget = document.getElementById('custom-currency-widget');
+        const menu = document.getElementById('currency-dropdown-menu');
+        if (widget && menu && !widget.contains(e.target)) {
+            menu.classList.add('hidden');
+        }
+    });
+
+    // --- IDEA ÚTIL: CALCULADORA DE DIVISAS POR PAÍS ---
+    window.openCurrencyCalculator = () => {
+        const menu = document.getElementById('currency-dropdown-menu');
+        if (menu) menu.classList.add('hidden');
+
+        const modal = document.getElementById('currency-calculator-modal');
+        const selectFrom = document.getElementById('calc-from-currency');
+        if (!modal || !selectFrom) return;
+
+        selectFrom.innerHTML = currenciesData.map(c => 
+            `<option value="${c.id}" ${c.id === window.currentSelectedCurrency ? 'selected' : ''}>${c.country || 'País'} - ${c.name} (${c.symbol})</option>`
+        ).join('');
+
+        window.updateCurrencyCalculator();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    };
+
+    window.closeCurrencyCalculator = () => {
+        const modal = document.getElementById('currency-calculator-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    };
+
+    window.updateCurrencyCalculator = () => {
+        const amount = parseFloat(document.getElementById('calc-input-amount')?.value) || 0;
+        const fromId = document.getElementById('calc-from-currency')?.value;
+        const listEl = document.getElementById('calc-results-list');
+        if (!listEl || !currenciesData.length) return;
+
+        const fromCurrency = currenciesData.find(c => c.id === fromId) || currenciesData[0];
+        const amountInBase = amount * (fromCurrency.rate || 1);
+
+        listEl.innerHTML = currenciesData.map(c => {
+            const converted = amountInBase / (c.rate || 1);
+            const isCurrent = c.id === fromCurrency.id;
+            return `
+                <div class="p-3 rounded-xl bg-slate-950/90 border ${isCurrent ? 'border-emerald-500/50' : 'border-slate-800'} flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img src="${c.flagUrl || 'https://flagcdn.com/w80/un.png'}" alt="${c.country}" class="w-7 h-5 object-cover rounded border border-white/15 flex-shrink-0" onerror="this.onerror=null;this.src='https://placehold.co/80x60/1e293b/10b981?text=FLAG';">
+                        <div class="truncate">
+                            <p class="text-xs font-bold text-white">${c.country || 'Internacional'}</p>
+                            <p class="text-[10px] text-slate-400">${c.name}</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-mono font-black text-sm ${isCurrent ? 'text-emerald-400' : 'text-cyan-300'}">${c.symbol} ${converted.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</p>
+                        <button type="button" onclick="window.selectCurrencyFromDropdown('${c.id}'); window.closeCurrencyCalculator();" class="text-[9px] text-slate-400 hover:text-emerald-400 underline">Usar en tienda</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    };
+
+    window.updateCurrencyFlagPreview = (url) => {
+        const preview = document.getElementById('currency-flag-preview');
+        if (preview) {
+            preview.src = url && url.trim() ? url.trim() : 'https://placehold.co/80x60/1e293b/10b981?text=FLAG';
+        }
+    };
+
+    window.fillCurrencyPreset = (country, name, symbol, flagUrl, suggestedRate) => {
+        document.getElementById('currency-country').value = country;
+        document.getElementById('currency-name').value = name;
+        document.getElementById('currency-symbol').value = symbol;
+        document.getElementById('currency-flag-url').value = flagUrl;
+        window.updateCurrencyFlagPreview(flagUrl);
+
+        const rateInput = document.getElementById('currency-rate');
+        if (rateInput && !rateInput.disabled) {
+            rateInput.value = suggestedRate;
+        }
+    };
+
     window.changeCurrency = (id, silent = false) => {
         window.currentSelectedCurrency = id;
         localStorage.setItem('astral_nexus_preferred_currency', id);
+        if (window.renderCustomCurrencySelector) window.renderCustomCurrencySelector();
         
         if (!silent) {
             // Re-renderizamos todas las vistas relevantes para aplicar la nueva conversión de precios
@@ -10467,6 +11428,8 @@
                  if (document.getElementById('report-summary-container') && !document.getElementById('report-summary-container').classList.contains('hidden')) {
                      if (window.generateDateReport) window.generateDateReport('range');
                  }
+                 if (window.renderExecutiveCashClose) window.renderExecutiveCashClose();
+                 if (window.previewBulkPriceUpdate) window.previewBulkPriceUpdate();
 
                  // Sorteos (Refresco visual de etiquetas y listas)
                  if (window.updateRaffleLabels) window.updateRaffleLabels();
@@ -10501,17 +11464,20 @@
         if (!container) return;
         
         container.innerHTML = currenciesData.map(c => `
-            <div class="bg-slate-900/50 border ${c.isBase ? 'border-emerald-500/50 shadow-[0_0_10px_rgba(16,185,129,0.2)]' : 'border-slate-700/50'} rounded-xl p-4 shadow-md flex justify-between items-center relative overflow-hidden group">
+            <div class="bg-slate-900/60 border ${c.isBase ? 'border-emerald-500/50 shadow-[0_0_15px_rgba(16,185,129,0.2)]' : 'border-slate-700/60'} rounded-xl p-4 shadow-md flex justify-between items-center relative overflow-hidden group">
                 ${c.isBase ? '<div class="absolute -top-6 -right-6 w-16 h-16 bg-emerald-500/10 rounded-full blur-xl pointer-events-none"></div>' : ''}
-                <div class="relative z-10">
-                    <h4 class="font-bold text-white flex items-center gap-2 text-lg">
-                        ${c.name} 
-                        ${c.isBase ? '<span class="bg-emerald-600 text-white text-[9px] px-1.5 py-0.5 rounded uppercase tracking-wider font-bold">Base</span>' : ''}
-                    </h4>
-                    <p class="text-xs text-slate-400 mt-1">Símbolo: <span class="font-bold text-blue-300 font-mono text-sm">${c.symbol}</span></p>
-                    <p class="text-xs text-slate-400 mt-0.5">Tasa: <span class="font-bold text-yellow-300 font-mono">1 ${c.symbol} = ${c.rate} Base</span></p>
+                <div class="relative z-10 flex items-start gap-3 min-w-0">
+                    <img src="${c.flagUrl || 'https://flagcdn.com/w80/un.png'}" alt="${c.country || c.name}" class="w-11 h-8 object-cover rounded-md border border-white/20 shadow-md flex-shrink-0 mt-0.5" onerror="this.onerror=null;this.src='https://placehold.co/80x60/1e293b/10b981?text=FLAG';">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-950/80 text-cyan-300 border border-cyan-500/30">${c.country || 'Internacional'}</span>
+                            ${c.isBase ? '<span class="bg-emerald-600 text-white text-[9px] px-1.5 py-0.5 rounded uppercase tracking-wider font-bold">Base</span>' : ''}
+                        </div>
+                        <h4 class="font-bold text-white text-base mt-1 truncate">${c.name} <span class="text-emerald-400 font-mono">(${c.symbol})</span></h4>
+                        <p class="text-xs text-slate-400 mt-0.5">Tasa: <span class="font-bold text-yellow-300 font-mono">1 ${c.symbol} = ${c.rate} Base</span></p>
+                    </div>
                 </div>
-                <div class="flex flex-col gap-2 relative z-10">
+                <div class="flex flex-col gap-2 relative z-10 flex-shrink-0 ml-2">
                     <button onclick="window.editCurrency('${c.id}')" class="bg-blue-600/80 hover:bg-blue-500 text-white p-2 rounded-lg text-xs transition border border-blue-500/50" title="Editar"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
                     ${!c.isBase ? `<button onclick="window.deleteCurrency('${c.id}')" class="bg-red-900/80 hover:bg-red-800 text-white p-2 rounded-lg text-xs transition border border-red-700/50" title="Eliminar"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
                 </div>
@@ -10524,9 +11490,13 @@
         const c = currenciesData.find(x => x.id === id);
         if(!c) return;
         document.getElementById('currency-edit-id').value = c.id;
-        document.getElementById('currency-name').value = c.name;
-        document.getElementById('currency-symbol').value = c.symbol;
+        document.getElementById('currency-country').value = c.country || '';
+        document.getElementById('currency-name').value = c.name || '';
+        document.getElementById('currency-symbol').value = c.symbol || '';
         document.getElementById('currency-rate').value = c.rate;
+        document.getElementById('currency-flag-url').value = c.flagUrl || '';
+        window.updateCurrencyFlagPreview(c.flagUrl || '');
+
         if(c.isBase) {
             document.getElementById('currency-rate').disabled = true; // Base siempre es 1
             document.getElementById('currency-rate').title = "La moneda base siempre tiene tasa de 1";
@@ -10534,26 +11504,31 @@
         else document.getElementById('currency-rate').disabled = false;
         
         // Efecto scroll suave
-        document.getElementById('currency-name').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        document.getElementById('currency-name').focus();
+        document.getElementById('currency-country').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.getElementById('currency-country').focus();
     };
 
     window.resetCurrencyForm = () => {
         document.getElementById('currency-edit-id').value = '';
+        document.getElementById('currency-country').value = '';
         document.getElementById('currency-name').value = '';
         document.getElementById('currency-symbol').value = '';
         document.getElementById('currency-rate').value = '';
+        document.getElementById('currency-flag-url').value = '';
+        window.updateCurrencyFlagPreview('https://flagcdn.com/w80/ni.png');
         document.getElementById('currency-rate').disabled = false;
     };
 
     window.saveCurrency = async () => {
         const id = document.getElementById('currency-edit-id').value;
+        const country = document.getElementById('currency-country').value.trim() || 'Internacional';
         const name = document.getElementById('currency-name').value.trim();
         const symbol = document.getElementById('currency-symbol').value.trim();
+        const flagUrl = document.getElementById('currency-flag-url').value.trim() || 'https://flagcdn.com/w80/un.png';
         let rate = parseFloat(document.getElementById('currency-rate').value);
         
         if (!name || !symbol || isNaN(rate) || rate <= 0) {
-            window.showModal("Error", "Completa todos los campos con valores válidos mayores a 0.");
+            window.showModal("Error", "Completa el país, nombre, símbolo y una tasa válida mayor a 0.");
             return;
         }
 
@@ -10561,12 +11536,12 @@
             if (id) {
                 const c = currenciesData.find(x => x.id === id);
                 if (c && c.isBase) rate = 1; // Forzar tasa 1 en la base
-                await updateDoc(doc(db, COLLECTIONS.CURRENCIES, id), { name, symbol, rate });
+                await updateDoc(doc(db, COLLECTIONS.CURRENCIES, id), { country, name, symbol, rate, flagUrl });
             } else {
-                await addDoc(collection(db, COLLECTIONS.CURRENCIES), { name, symbol, rate, isBase: false });
+                await addDoc(collection(db, COLLECTIONS.CURRENCIES), { country, name, symbol, rate, flagUrl, isBase: false });
             }
             window.resetCurrencyForm();
-            window.showModal("Éxito", "Divisa guardada correctamente.");
+            window.showModal("Éxito", `La divisa de <strong>${country}</strong> (${name}) se ha guardado con su bandera correctamente.`);
         } catch(e) {
             window.showModal("Error al guardar divisa", e.message);
         }
@@ -10690,7 +11665,15 @@
         const confirmCancelBtn = document.getElementById('confirm-modal-cancel-btn');
         if(confirmCancelBtn) confirmCancelBtn.onclick = hideConfirmModal;
         const confirmConfirmBtn = document.getElementById('confirm-modal-confirm-btn');
-        if(confirmConfirmBtn) confirmConfirmBtn.onclick = () => { if (typeof confirmCallback === 'function') confirmCallback(); hideConfirmModal(); };
+        if(confirmConfirmBtn) confirmConfirmBtn.onclick = () => {
+            if (confirmConfirmBtn.disabled) return;
+            confirmConfirmBtn.disabled = true;
+            confirmConfirmBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            const cb = confirmCallback;
+            confirmCallback = null;
+            if (typeof cb === 'function') cb();
+            hideConfirmModal();
+        };
         const viewerPrevBtn = document.getElementById('viewer-prev-btn');
         if(viewerPrevBtn) viewerPrevBtn.onclick = () => navigateImageViewer(-1);
         const viewerNextBtn = document.getElementById('viewer-next-btn');
