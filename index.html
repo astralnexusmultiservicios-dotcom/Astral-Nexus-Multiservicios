@@ -544,7 +544,17 @@
                         <p class="text-[11px] sm:text-xs text-slate-400">Recargas directas, tarjetas digitales y premios al instante</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-2 ml-auto">
+                <div class="flex flex-wrap items-center gap-2 ml-auto">
+                    <!-- Saldo Rápido (Clic abre Billetera) -->
+                    <button type="button" onclick="window.changeClientTab('billetera')" id="client-header-balance-pill" class="px-3 py-1.5 bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-500/35 rounded-xl text-xs font-extrabold text-emerald-300 flex items-center gap-1.5 transition shadow-sm" title="Ir a Mi Billetera">
+                        <i data-lucide="wallet" class="w-3.5 h-3.5 text-emerald-400"></i>
+                        <span id="client-header-balance-text">C$ 0.00</span>
+                    </button>
+                    <!-- Insignia de Rango VIP (Clic abre Mi Perfil) -->
+                    <button type="button" onclick="window.changeClientTab('perfil')" id="client-header-rank-badge" class="px-3 py-1.5 bg-slate-800/90 hover:bg-slate-700 border border-cyan-500/30 rounded-xl text-xs font-bold text-cyan-300 flex items-center gap-1.5 transition shadow-sm" title="Ver mi progreso VIP">
+                        <i data-lucide="award" class="w-3.5 h-3.5 text-amber-400"></i>
+                        <span id="client-header-rank-text">Nuevo</span>
+                    </button>
                     <button onclick="window.clientLogout()" class="px-3.5 py-2 bg-slate-800/90 hover:bg-red-950/60 rounded-xl text-xs sm:text-sm font-semibold transition border border-slate-700 hover:border-red-500/40 text-slate-300 hover:text-red-200 flex items-center gap-1.5">
                         <i data-lucide="log-out" class="w-4 h-4"></i> <span class="hidden xs:inline">Cerrar Sesión</span>
                     </button>
@@ -573,7 +583,7 @@
                 <button onclick="window.changeClientTab('tienda')" id="tab-tienda" class="client-tab-btn snap-start flex-shrink-0 px-4 py-2.5 text-xs sm:text-sm font-medium transition tab-active flex items-center gap-2"><i data-lucide="shopping-bag" class="w-4 h-4"></i> Tienda</button>
                 <button onclick="window.changeClientTab('billetera')" id="tab-billetera" class="client-tab-btn snap-start flex-shrink-0 px-4 py-2.5 text-xs sm:text-sm font-medium transition text-slate-400 flex items-center gap-2"><i data-lucide="wallet" class="w-4 h-4"></i> Billetera</button>
                 <button onclick="window.changeClientTab('sorteos')" id="tab-sorteos" class="client-tab-btn snap-start flex-shrink-0 px-4 py-2.5 text-xs sm:text-sm font-medium transition text-slate-400 flex items-center gap-2"><i data-lucide="ticket" class="w-4 h-4"></i> Sorteos</button>
-                <button onclick="window.changeClientTab('historial')" id="tab-historial" class="client-tab-btn snap-start flex-shrink-0 px-4 py-2.5 text-xs sm:text-sm font-medium transition text-slate-400 flex items-center gap-2"><i data-lucide="history" class="w-4 h-4"></i> Historial</button>
+                <button onclick="window.changeClientTab('historial')" id="tab-historial" class="client-tab-btn snap-start flex-shrink-0 px-4 py-2.5 text-xs sm:text-sm font-medium transition text-slate-400 flex items-center gap-2"><i data-lucide="history" class="w-4 h-4"></i> Historial <span id="client-pending-tab-badge" class="hidden px-1.5 py-0.5 text-[10px] font-black rounded-full bg-yellow-400 text-slate-950 animate-pulse leading-none">0</span></button>
                 <button onclick="window.changeClientTab('perfil')" id="tab-perfil" class="client-tab-btn snap-start flex-shrink-0 px-4 py-2.5 text-xs sm:text-sm font-medium transition text-slate-400 flex items-center gap-2"><i data-lucide="user" class="w-4 h-4"></i> Mi Perfil</button>
                 <button onclick="window.changeClientTab('referidos')" id="tab-referidos" class="client-tab-btn snap-start flex-shrink-0 px-4 py-2.5 text-xs sm:text-sm font-medium transition text-slate-400 flex items-center gap-2"><i data-lucide="users" class="w-4 h-4"></i> Referidos</button>
             </div>
@@ -582,7 +592,7 @@
                 <!-- Contenido de la Tienda -->
                 <div id="content-tienda">
                     <!-- Buscador Inteligente -->
-                    <div class="mb-6 relative z-10">
+                    <div class="mb-5 relative z-10">
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                             <i data-lucide="search" class="w-5 h-5 text-cyan-400"></i>
                         </div>
@@ -590,6 +600,19 @@
                         <button id="client-search-clear-btn" onclick="window.clearClientSearch()" class="absolute inset-y-0 right-0 pr-4 flex items-center hidden text-slate-400 hover:text-white transition">
                             <i data-lucide="x-circle" class="w-5 h-5"></i>
                         </button>
+                    </div>
+
+                    <!-- NUEVO: Barra de Acceso Rápido a Productos Favoritos del Cliente -->
+                    <div id="client-favorites-shelf" class="hidden mb-6 bg-slate-900/75 backdrop-blur-xl rounded-2xl border border-rose-500/30 p-3.5 sm:p-4 shadow-xl fade-in">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <h3 class="text-xs sm:text-sm font-extrabold text-rose-300 flex items-center gap-2 uppercase tracking-wider">
+                                <i data-lucide="heart" class="w-4 h-4 text-rose-500 fill-rose-500"></i> Tus Favoritos (Acceso Rápido)
+                            </h3>
+                            <span id="client-favorites-count" class="text-[10px] font-mono text-rose-300/80 bg-rose-950/60 px-2 py-0.5 rounded-full border border-rose-500/30">0 guardados</span>
+                        </div>
+                        <div id="client-favorites-list" class="flex gap-3 overflow-x-auto pb-1 custom-scrollbar snap-x">
+                            <!-- Tarjetas rápidas de favoritos inyectadas por JS -->
+                        </div>
                     </div>
 
                      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 mb-28">
@@ -873,7 +896,28 @@
 
                 <!-- Contenido de Historial de Compras -->
                 <div id="content-historial" class="hidden fade-in">
-                    <h2 class="text-2xl font-semibold mb-6 text-blue-400">📜 Historial de Transacciones</h2>
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-cyan-400 flex items-center gap-2">
+                            <i data-lucide="history" class="w-6 h-6"></i> Historial y Mis Códigos
+                        </h2>
+                        <span id="client-history-visible-count" class="text-xs font-mono text-slate-400 bg-slate-900/80 px-3 py-1 rounded-full border border-white/10">0 movimientos</span>
+                    </div>
+
+                    <!-- NUEVO: Buscador y Filtros Inteligentes para el Cliente -->
+                    <div class="bg-slate-900/80 backdrop-blur-xl border border-white/10 rounded-2xl p-3.5 sm:p-4 mb-5 space-y-3 shadow-lg">
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 text-cyan-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="text" id="client-history-search" oninput="window.renderPurchaseHistory(purchaseHistoryData)" placeholder="Buscar por producto, ID de jugador, código digital o REF#..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700/80 text-white text-xs sm:text-sm focus:border-cyan-400 focus:outline-none transition placeholder-slate-500">
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="window.setClientHistoryFilter('all')" data-history-filter="all" class="client-history-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition bg-cyan-600 text-white border border-cyan-400/50 shadow">Todos <span id="hist-count-all" class="ml-1 opacity-80 font-mono">0</span></button>
+                            <button type="button" onclick="window.setClientHistoryFilter('pending')" data-history-filter="pending" class="client-history-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-yellow-500/50">⚡ En Proceso <span id="hist-count-pending" class="ml-1 text-yellow-400 font-mono">0</span></button>
+                            <button type="button" onclick="window.setClientHistoryFilter('codes')" data-history-filter="codes" class="client-history-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-amber-400/50">🔑 Mis Códigos <span id="hist-count-codes" class="ml-1 text-amber-300 font-mono">0</span></button>
+                            <button type="button" onclick="window.setClientHistoryFilter('purchases')" data-history-filter="purchases" class="client-history-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-blue-400/50">🛒 Compras <span id="hist-count-purchases" class="ml-1 text-blue-300 font-mono">0</span></button>
+                            <button type="button" onclick="window.setClientHistoryFilter('wallet')" data-history-filter="wallet" class="client-history-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-emerald-400/50">💰 Billetera & Bonos <span id="hist-count-wallet" class="ml-1 text-emerald-300 font-mono">0</span></button>
+                        </div>
+                    </div>
+
                     <div id="purchase-history" class="space-y-4"></div>
                 </div>
 
@@ -3145,6 +3189,57 @@
         const container = document.getElementById('client-profile-details');
         if (!container || !currentUserProfile) return;
         
+        // Calcular nivel VIP actual y progreso hacia el siguiente nivel
+        const myValidPurchases = (purchaseHistoryData || []).filter(p => p.type === 'COMPRA' && p.status !== 'anulada' && p.userId === currentUserId);
+        const myTotalSpent = myValidPurchases.reduce((sum, p) => sum + (p.subtotalCS || 0), 0);
+        const myRank = getRankForUser(myTotalSpent);
+        let nextRankName = null, nextRankThreshold = 0, prevRankThreshold = 0;
+        if (myTotalSpent < 1) { nextRankName = 'Bronce'; nextRankThreshold = 1; prevRankThreshold = 0; }
+        else if (myTotalSpent < 1000) { nextRankName = 'Plata'; nextRankThreshold = 1000; prevRankThreshold = 0; }
+        else if (myTotalSpent < 2500) { nextRankName = 'Oro'; nextRankThreshold = 2500; prevRankThreshold = 1000; }
+        else if (myTotalSpent < 5000) { nextRankName = 'Platino'; nextRankThreshold = 5000; prevRankThreshold = 2500; }
+        const progressPercent = nextRankName
+            ? Math.min(100, Math.max(4, ((myTotalSpent - prevRankThreshold) / Math.max(1, nextRankThreshold - prevRankThreshold)) * 100))
+            : 100;
+        const remainingForNext = nextRankName ? Math.max(0, nextRankThreshold - myTotalSpent) : 0;
+
+        const vipCardHtml = `
+            <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/70 p-5 sm:p-6 rounded-2xl shadow-xl border border-cyan-500/35 relative overflow-hidden">
+                <div class="absolute -top-12 -right-12 w-36 h-36 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4 relative z-10">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl ${myRank.color} bg-opacity-20 border border-white/20 flex items-center justify-center shadow-lg">
+                            <i data-lucide="award" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-cyan-300 uppercase font-bold tracking-widest">Tu Nivel de Cliente VIP</p>
+                            <h3 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
+                                Rango ${myRank.name}
+                                <span class="text-[10px] px-2 py-0.5 rounded-full ${myRank.color} text-white font-bold uppercase">${myValidPurchases.length} compras</span>
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[10px] text-slate-400 uppercase font-bold">Total Invertido</p>
+                        <p class="text-lg font-black text-emerald-400 font-mono">${formatCS(myTotalSpent)}</p>
+                    </div>
+                </div>
+                <div class="relative z-10">
+                    <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                        <div class="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-fuchsia-500 rounded-full transition-all duration-700" style="width: ${progressPercent.toFixed(1)}%"></div>
+                    </div>
+                    <div class="flex justify-between items-center mt-2 text-xs">
+                        ${nextRankName
+                            ? `<span class="text-slate-300">Progreso hacia <strong class="text-cyan-300">${nextRankName}</strong> (${progressPercent.toFixed(0)}%)</span>
+                               <span class="text-amber-300 font-semibold">Faltan ${formatCS(remainingForNext)}</span>`
+                            : `<span class="text-cyan-300 font-bold flex items-center gap-1.5"><i data-lucide="crown" class="w-4 h-4 text-yellow-400"></i> ¡Has alcanzado el rango máximo Platino!</span>
+                               <span class="text-emerald-400 font-mono font-bold">100%</span>`
+                        }
+                    </div>
+                </div>
+            </div>
+        `;
+
         const savedIds = currentUserProfile.savedPlayerIds || [];
         let savedPlayersHTML = '';
         if (savedIds.length === 0) {
@@ -3214,6 +3309,7 @@
         }
 
         container.innerHTML = `
+            ${vipCardHtml}
             <!-- NUEVO: Panel de Estadísticas Personales y Globales -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div class="bg-[#161b22] p-6 rounded-xl shadow-xl border border-blue-500/30 flex flex-col justify-between group overflow-hidden relative">
@@ -3840,11 +3936,19 @@
                 </div>
             ` : '';
 
+            const isFav = Array.isArray(currentUserProfile?.favoriteProductIds) && currentUserProfile.favoriteProductIds.includes(product.id);
+            const favBtnHTML = `
+                <button type="button" onclick="window.toggleFavoriteProduct('${product.id}', event)" class="absolute top-2.5 right-2.5 z-20 p-2 rounded-full backdrop-blur-md border transition active:scale-90 ${isFav ? 'bg-rose-600/90 border-rose-400 text-white shadow-lg shadow-rose-500/40' : 'bg-slate-950/70 border-white/15 text-slate-300 hover:text-rose-400 hover:border-rose-400/50'}" title="${isFav ? 'Quitar de favoritos' : 'Guardar en favoritos'}">
+                    <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-white' : ''}"></i>
+                </button>
+            `;
+
             containerEl.innerHTML += `
                 <div class="neon-card-wrapper rounded-2xl ${isOutOfStock ? 'opacity-50 grayscale' : ''}">
                     <div class="bg-slate-900/85 backdrop-blur-xl border border-white/10 hover:border-cyan-400/40 rounded-2xl flex flex-col justify-between overflow-hidden relative z-10 h-full shadow-xl transition-all duration-300">
                         <div class="neon-img-box h-40 sm:h-44 bg-gradient-to-b from-slate-800/50 to-slate-950/90 flex items-center justify-center p-4 cursor-pointer relative group/img" onclick="window.showImageViewer('${safeImagesJson}')">
                              ${badgeHTML}
+                             ${favBtnHTML}
                              <img src="${mainImageUrl}" alt="${product.name}" class="max-w-full max-h-full object-contain drop-shadow-[0_10px_15px_rgba(0,0,0,0.6)] group-hover/img:scale-110 transition duration-500 relative z-10" onerror="this.onerror=null;this.src='https://placehold.co/400x300/161b22/e6edf3?text=Error';">
                              <div class="absolute bottom-2 right-2 bg-slate-950/70 backdrop-blur-md p-1.5 rounded-lg text-slate-300 opacity-0 group-hover/img:opacity-100 transition z-20 border border-white/10">
                                  <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
@@ -4243,11 +4347,19 @@
                 </div>
             ` : '';
 
+            const isFav = Array.isArray(currentUserProfile?.favoriteProductIds) && currentUserProfile.favoriteProductIds.includes(product.id);
+            const favBtnHTML = `
+                <button type="button" onclick="window.toggleFavoriteProduct('${product.id}', event)" class="absolute top-2 right-2 z-20 p-2 rounded-full backdrop-blur-md border transition active:scale-90 ${isFav ? 'bg-rose-600/90 border-rose-400 text-white shadow-lg shadow-rose-500/40' : 'bg-slate-950/70 border-white/15 text-slate-300 hover:text-rose-400 hover:border-rose-400/50'}" title="${isFav ? 'Quitar de favoritos' : 'Guardar en favoritos'}">
+                    <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-white' : ''}"></i>
+                </button>
+            `;
+
             html += `
                 <div class="neon-card-wrapper rounded-2xl ${isOutOfStock ? 'opacity-50 grayscale' : ''}">
                     <div class="bg-slate-800/80 backdrop-blur-sm border border-slate-700/50 rounded-2xl flex flex-col justify-between overflow-hidden relative z-10 h-full">
                         <div class="neon-img-box h-44 bg-slate-900/50 flex items-center justify-center p-4 cursor-pointer relative" onclick="window.showImageViewer('${safeImagesJson}')">
                                 ${badgeHTML}
+                                ${favBtnHTML}
                                 <div class="absolute bottom-2 right-2 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-[9px] text-gray-300 font-bold border border-white/10 z-20">${itemData.mainCatTitle} > ${itemData.subCatTitle}</div>
                                 <img src="${mainImageUrl}" alt="${product.name}" class="max-w-full max-h-full object-contain drop-shadow-xl hover:scale-105 transition duration-300 relative z-10" onerror="this.onerror=null;this.src='https://placehold.co/400x300/161b22/e6edf3?text=Error';">
                         </div>
@@ -4362,6 +4474,153 @@
 
         window.updateDailyRewardUI();
         window.updateP2PVisibility();
+        if (window.updateClientHeaderStats) window.updateClientHeaderStats();
+    };
+
+    // --- NUEVAS HERRAMIENTAS ÚTILES PARA EL CLIENTE (Favoritos, Rango VIP Rápido y Filtros de Historial) ---
+    window.clientHistoryFilter = 'all';
+
+    window.updateClientHeaderStats = () => {
+        const balText = document.getElementById('client-header-balance-text');
+        if (balText) balText.textContent = formatCS(currentUserFunds.cs);
+
+        const rankText = document.getElementById('client-header-rank-text');
+        if (rankText && currentUserId) {
+            const validPurchases = (purchaseHistoryData || []).filter(p => p.type === 'COMPRA' && p.status !== 'anulada' && p.userId === currentUserId);
+            const totalSpent = validPurchases.reduce((sum, p) => sum + (p.subtotalCS || 0), 0);
+            const rank = getRankForUser(totalSpent);
+            rankText.textContent = `VIP ${rank.name}`;
+        }
+
+        const pendingBadge = document.getElementById('client-pending-tab-badge');
+        if (pendingBadge && currentUserId) {
+            let pendingCount = 0;
+            (purchaseHistoryData || []).forEach(tx => {
+                if (tx.userId !== currentUserId || tx.status === 'anulada' || !tx.items) return;
+                Object.values(tx.items).forEach(it => {
+                    if ((it.requiresPlayerInfo && it.itemStatus === 'pending') || (it.pendingCodes > 0)) {
+                        pendingCount++;
+                    }
+                });
+            });
+            if (pendingCount > 0) {
+                pendingBadge.textContent = pendingCount;
+                pendingBadge.classList.remove('hidden');
+            } else {
+                pendingBadge.classList.add('hidden');
+            }
+        }
+    };
+
+    window.toggleFavoriteProduct = async (productId, event) => {
+        if (event) event.stopPropagation();
+        if (!currentUserId || !currentUserProfile) return;
+
+        const currentFavs = Array.isArray(currentUserProfile.favoriteProductIds) ? [...currentUserProfile.favoriteProductIds] : [];
+        const idx = currentFavs.indexOf(productId);
+        let added = false;
+
+        if (idx >= 0) {
+            currentFavs.splice(idx, 1);
+        } else {
+            currentFavs.unshift(productId);
+            added = true;
+        }
+
+        // Actualización optimista inmediata en interfaz
+        currentUserProfile.favoriteProductIds = currentFavs;
+        window.renderClientFavorites();
+
+        // Refrescar corazones visibles en catálogo o resultados de búsqueda
+        const searchTerm = document.getElementById('client-product-search')?.value.trim();
+        if (searchTerm && searchTerm.length >= 2) {
+            window.handleClientSearch();
+        } else if (currentShopPath.mainKey && currentShopPath.subKey && !document.getElementById('product-list-view').classList.contains('hidden')) {
+            window.showProducts('shop', currentShopPath.mainKey, currentShopPath.subKey);
+        }
+
+        const toast = document.getElementById('toast-notification');
+        const msg = document.getElementById('toast-message');
+        if (toast && msg) {
+            msg.textContent = added ? "❤️ Añadido a tus Favoritos" : "Eliminado de tus Favoritos";
+            toast.classList.remove('translate-y-20');
+            setTimeout(() => toast.classList.add('translate-y-20'), 2000);
+        }
+
+        // Guardar en Firestore para que persista en todos sus dispositivos
+        if (currentUserId !== 'SYSTEM_ADMIN') {
+            try {
+                await updateDoc(doc(db, COLLECTIONS.USER_PROFILE(currentUserId)), {
+                    favoriteProductIds: currentFavs
+                });
+            } catch (e) {
+                console.warn("No se pudo sincronizar favoritos en la nube:", e);
+            }
+        }
+    };
+
+    window.renderClientFavorites = () => {
+        const shelf = document.getElementById('client-favorites-shelf');
+        const listEl = document.getElementById('client-favorites-list');
+        const countEl = document.getElementById('client-favorites-count');
+        if (!shelf || !listEl) return;
+
+        const favIds = Array.isArray(currentUserProfile?.favoriteProductIds) ? currentUserProfile.favoriteProductIds : [];
+        const validFavs = [];
+
+        if (productsCatalog && productsCatalog.catalog) {
+            favIds.forEach(pid => {
+                const prod = getProductDetails(pid);
+                if (prod && !prod.isHidden) validFavs.push(prod);
+            });
+        }
+
+        if (validFavs.length === 0) {
+            shelf.classList.add('hidden');
+            return;
+        }
+
+        shelf.classList.remove('hidden');
+        if (countEl) countEl.textContent = `${validFavs.length} ${validFavs.length === 1 ? 'guardado' : 'guardados'}`;
+
+        listEl.innerHTML = validFavs.map(prod => {
+            const img = (Array.isArray(prod.imageUrls) && prod.imageUrls.length > 0) ? prod.imageUrls[0] : (prod.imageUrl || `https://placehold.co/120x120/161b22/e6edf3?text=${encodeURIComponent(prod.name[0])}`);
+            const isDigital = prod.availableCodes !== undefined;
+            const isOutOfStock = !prod.unlimited && prod.inventory <= 0 && !isDigital && !prod.requiresPlayerInfo;
+
+            return `
+                <div class="snap-start flex-shrink-0 w-56 bg-slate-950/90 border border-slate-700/80 hover:border-rose-400/50 rounded-xl p-2.5 flex items-center gap-2.5 shadow-md transition group">
+                    <img src="${img}" alt="${prod.name}" class="w-12 h-12 rounded-lg object-contain bg-slate-900 p-1 border border-white/10 flex-shrink-0" onerror="this.onerror=null;this.src='https://placehold.co/100x100/161b22/e6edf3?text=Img';">
+                    <div class="min-w-0 flex-grow">
+                        <p class="text-xs font-bold text-white truncate" title="${prod.name.replace(/"/g, '&quot;')}">${prod.name}</p>
+                        <p class="text-xs font-black text-emerald-400 mt-0.5">${formatCS(prod.price)}</p>
+                        <div class="flex items-center gap-1.5 mt-1.5">
+                            <button type="button" onclick="window.preUpdateCart('${prod.id}', 1)" ${isOutOfStock ? 'disabled' : ''} class="flex-grow py-1 px-2 rounded-lg text-[10px] font-extrabold transition ${isOutOfStock ? 'bg-slate-800 text-slate-500 cursor-not-allowed' : 'bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white active:scale-95'}">
+                                ${isOutOfStock ? 'Agotado' : '+ Al Carrito'}
+                            </button>
+                            <button type="button" onclick="window.toggleFavoriteProduct('${prod.id}', event)" class="p-1 rounded-lg bg-rose-950/70 hover:bg-rose-600 text-rose-400 hover:text-white border border-rose-500/30 transition" title="Quitar de favoritos">
+                                <i data-lucide="x" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    };
+
+    window.setClientHistoryFilter = (filterType) => {
+        window.clientHistoryFilter = filterType;
+        document.querySelectorAll('.client-history-filter-btn').forEach(btn => {
+            const isSelected = btn.dataset.historyFilter === filterType;
+            if (isSelected) {
+                btn.className = 'client-history-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition bg-cyan-600 text-white border border-cyan-400/50 shadow';
+            } else {
+                btn.className = 'client-history-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-cyan-500/40';
+            }
+        });
+        window.renderPurchaseHistory(purchaseHistoryData);
     };
 
     window.saveChestConfig = async () => {
@@ -8856,11 +9115,61 @@
     window.renderPurchaseHistory = (history) => { 
         const container = document.getElementById('purchase-history');
         if (!container) return;
-        if (history.length === 0) {
-            container.innerHTML = `<div class="p-4 rounded-xl text-center text-gray-500">No hay transacciones.</div>`;
+
+        const fullList = Array.isArray(history) ? history : [];
+
+        // Clasificadores reutilizables para filtros y contadores en vivo
+        const isPendingTx = (item) => {
+            if (item.status === 'anulada') return false;
+            if (item.items && Object.values(item.items).some(p => (p.requiresPlayerInfo && p.itemStatus === 'pending') || (p.pendingCodes > 0))) return true;
+            if (item.type === 'CANJE' && item.pendingCodes > 0) return true;
+            return false;
+        };
+        const hasCodesTx = (item) => {
+            if (item.status === 'anulada') return false;
+            if (item.assignedCode) return true;
+            if (item.items && Object.values(item.items).some(p => p.assignedCode)) return true;
+            return false;
+        };
+        const isWalletTx = (item) => !['COMPRA', 'CANJE'].includes(item.type);
+
+        // Actualizar contadores en los botones de filtro
+        const setCountText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setCountText('hist-count-all', fullList.length);
+        setCountText('hist-count-pending', fullList.filter(isPendingTx).length);
+        setCountText('hist-count-codes', fullList.filter(hasCodesTx).length);
+        setCountText('hist-count-purchases', fullList.filter(t => t.type === 'COMPRA' || t.type === 'CANJE').length);
+        setCountText('hist-count-wallet', fullList.filter(isWalletTx).length);
+
+        // Aplicar filtro activo + término de búsqueda
+        const activeFilter = window.clientHistoryFilter || 'all';
+        const searchTerm = (document.getElementById('client-history-search')?.value || '').toLowerCase().trim();
+
+        const filteredHistory = fullList.filter(item => {
+            if (activeFilter === 'pending' && !isPendingTx(item)) return false;
+            if (activeFilter === 'codes' && !hasCodesTx(item)) return false;
+            if (activeFilter === 'purchases' && item.type !== 'COMPRA' && item.type !== 'CANJE') return false;
+            if (activeFilter === 'wallet' && !isWalletTx(item)) return false;
+
+            if (searchTerm) {
+                const itemsBlob = item.items ? Object.values(item.items).map(p => `${p.name || ''} ${p.playerInfo?.id || ''} ${p.playerInfo?.name || ''} ${p.assignedCode || ''}`).join(' ') : '';
+                const haystack = `${item.id || ''} ${item.type || ''} ${item.item || ''} ${item.codeStr || ''} ${item.assignedCode || ''} ${item.note || ''} ${item.recipientEmail || ''} ${item.senderEmail || ''} ${itemsBlob}`.toLowerCase();
+                if (!haystack.includes(searchTerm)) return false;
+            }
+            return true;
+        });
+
+        const countBadge = document.getElementById('client-history-visible-count');
+        if (countBadge) countBadge.textContent = `${filteredHistory.length} ${filteredHistory.length === 1 ? 'movimiento' : 'movimientos'}`;
+
+        if (filteredHistory.length === 0) {
+            const emptyMsg = fullList.length === 0
+                ? 'Aún no tienes transacciones registradas.'
+                : 'No se encontraron movimientos con este filtro o búsqueda.';
+            container.innerHTML = `<div class="p-8 rounded-2xl bg-slate-900/60 border border-dashed border-slate-700 text-center text-slate-400 text-sm">${emptyMsg}</div>`;
             return;
         }
-        container.innerHTML = history.map(item => {
+        container.innerHTML = filteredHistory.map(item => {
             const dateObj = item.timestamp ? new Date(item.timestamp.seconds * 1000) : null;
             const date = dateObj ? dateObj.toLocaleDateString('es-NI') : 'N/A';
             const time = dateObj ? dateObj.toLocaleTimeString('es-NI', {hour: '2-digit', minute:'2-digit'}) : '';
@@ -10206,6 +10515,7 @@
             if(docSnap.exists()) {
                 productsCatalog = docSnap.data();
                 if(document.getElementById('client-view').classList.contains('hidden') === false) {
+                     if (window.renderClientFavorites) window.renderClientFavorites();
                      if (currentShopPath.type === 'shop' && document.getElementById('content-tienda').classList.contains('hidden') === false) {
                          if(currentShopPath.mainKey) window.showProducts('shop', currentShopPath.mainKey, currentShopPath.subKey || 'general'); 
                          else window.renderMainCategories('shop');
@@ -10302,6 +10612,7 @@
                 }
 
                 window.updateClientWalletDisplay(); window.renderClientProfile(); window.renderReferralsTab();
+                if (window.renderClientFavorites) window.renderClientFavorites();
                 if (currentUserProfile.isAdmin) { document.getElementById('admin-dashboard-btn').classList.remove('hidden'); } 
                 else { document.getElementById('admin-dashboard-btn').classList.add('hidden'); }
             } else if (currentUserId !== 'SYSTEM_ADMIN') { window.showModal("Error", "Perfil inválido."); window.clientLogout(); }
@@ -10315,7 +10626,8 @@
                 
                 window.renderPurchaseHistory(purchaseHistoryData);
                 // Le decimos al perfil que se vuelva a dibujar ahora que ya tiene los datos
-                window.renderClientProfile(); 
+                window.renderClientProfile();
+                if (window.updateClientHeaderStats) window.updateClientHeaderStats();
             }, err => handleFirestoreError(err, "Historial de Cliente"));
             unsubscribes.push(historyUnsub);
         }
@@ -11398,6 +11710,7 @@
             if (document.getElementById('client-view') && !document.getElementById('client-view').classList.contains('hidden')) {
                  window.updateClientWalletDisplay();
                  window.renderCartSummary();
+                 if (window.renderClientFavorites) window.renderClientFavorites();
                  if (!document.getElementById('content-tienda').classList.contains('hidden')) {
                      if(currentShopPath.mainKey && currentShopPath.subKey) {
                          window.showProducts('shop', currentShopPath.mainKey, currentShopPath.subKey);
