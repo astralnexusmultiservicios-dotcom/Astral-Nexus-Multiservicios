@@ -351,6 +351,199 @@
             box-shadow: 0 0 45px rgba(0, 242, 254, 0.22), 0 0 80px rgba(240, 147, 251, 0.14);
         }
 
+        /* --- DISEÑOS DINÁMICOS POR ESTACIÓN Y TEMPORADAS --- */
+        #seasonal-particles-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        #seasonal-garland {
+            position: relative;
+            width: 100%;
+            height: 18px;
+            overflow: hidden;
+            pointer-events: none;
+            display: none;
+            justify-content: space-around;
+            align-items: flex-start;
+            background: linear-gradient(to bottom, rgba(2, 6, 23, 0.55), transparent);
+        }
+        #seasonal-garland.active {
+            display: flex;
+        }
+        #seasonal-garland::before {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.16);
+        }
+        .seasonal-bulb {
+            position: relative;
+            width: 8px;
+            height: 11px;
+            border-radius: 50% 50% 60% 60%;
+            margin-top: 3px;
+            flex-shrink: 0;
+            animation: seasonalTwinkle 2.2s ease-in-out infinite alternate;
+        }
+        .seasonal-bulb::before {
+            content: "";
+            position: absolute;
+            top: -3px;
+            left: 2px;
+            width: 4px;
+            height: 3px;
+            background: #334155;
+            border-radius: 1px;
+        }
+        @keyframes seasonalTwinkle {
+            0% { opacity: 0.45; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1.12); }
+        }
+
+        /* 🎄 NAVIDAD */
+        body.theme-christmas::before {
+            background-color: #07111a;
+            background-image:
+                radial-gradient(ellipse at 14% 12%, rgba(220, 38, 38, 0.24) 0%, transparent 52%),
+                radial-gradient(ellipse at 86% 18%, rgba(16, 185, 129, 0.22) 0%, transparent 52%),
+                radial-gradient(ellipse at 50% 88%, rgba(250, 204, 21, 0.16) 0%, transparent 55%),
+                url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='18' cy='22' r='1.5' fill='rgba(255,255,255,0.4)'/%3E%3Ccircle cx='92' cy='48' r='1.2' fill='rgba(250,204,21,0.35)'/%3E%3Ccircle cx='46' cy='96' r='1.4' fill='rgba(248,113,113,0.28)'/%3E%3C/svg%3E");
+        }
+        body.theme-christmas .astral-text-effect {
+            background: linear-gradient(to right, #ffffff 0%, #facc15 24%, #ef4444 50%, #34d399 76%, #ffffff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            filter: drop-shadow(0 2px 12px rgba(250, 204, 21, 0.35));
+        }
+        body.theme-christmas .neon-card-wrapper::after {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.65), rgba(250, 204, 21, 0.5), rgba(16, 185, 129, 0.65));
+        }
+        body.theme-christmas .tab-active {
+            border-color: rgba(250, 204, 21, 0.65) !important;
+            text-shadow: 0 0 12px rgba(250, 204, 21, 0.85);
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.32), rgba(16, 185, 129, 0.25), rgba(250, 204, 21, 0.2)) !important;
+            box-shadow: 0 4px 20px -2px rgba(220, 38, 38, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+        }
+
+        /* 🎆 AÑO NUEVO */
+        body.theme-newyear::before {
+            background-color: #090814;
+            background-image:
+                radial-gradient(ellipse at 20% 15%, rgba(250, 204, 21, 0.22) 0%, transparent 52%),
+                radial-gradient(ellipse at 82% 75%, rgba(168, 85, 247, 0.2) 0%, transparent 55%),
+                radial-gradient(circle at 50% 45%, rgba(253, 224, 71, 0.1) 0%, transparent 60%);
+        }
+        body.theme-newyear .astral-text-effect {
+            background: linear-gradient(to right, #fef08a 0%, #f59e0b 30%, #ffffff 55%, #fbbf24 80%, #fef08a 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            filter: drop-shadow(0 2px 14px rgba(250, 204, 21, 0.45));
+        }
+        body.theme-newyear .neon-card-wrapper::after {
+            background: linear-gradient(135deg, rgba(250, 204, 21, 0.65), rgba(245, 158, 11, 0.45), rgba(192, 132, 252, 0.6));
+        }
+        body.theme-newyear .tab-active {
+            border-color: rgba(250, 204, 21, 0.7) !important;
+            text-shadow: 0 0 12px rgba(253, 224, 71, 0.85);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.32), rgba(147, 51, 234, 0.25)) !important;
+        }
+
+        /* 💘 SAN VALENTÍN */
+        body.theme-valentine::before {
+            background-color: #130510;
+            background-image:
+                radial-gradient(ellipse at 18% 18%, rgba(244, 63, 94, 0.24) 0%, transparent 55%),
+                radial-gradient(ellipse at 84% 78%, rgba(236, 72, 153, 0.22) 0%, transparent 55%),
+                radial-gradient(circle at 50% 50%, rgba(192, 132, 252, 0.12) 0%, transparent 60%);
+        }
+        body.theme-valentine .astral-text-effect {
+            background: linear-gradient(to right, #ffffff 0%, #fda4af 28%, #f43f5e 52%, #f0abfc 78%, #ffffff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        body.theme-valentine .neon-card-wrapper::after {
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.65), rgba(236, 72, 153, 0.5), rgba(217, 70, 239, 0.6));
+        }
+        body.theme-valentine .tab-active {
+            border-color: rgba(244, 63, 94, 0.7) !important;
+            text-shadow: 0 0 12px rgba(251, 113, 133, 0.85);
+            background: linear-gradient(135deg, rgba(225, 29, 72, 0.32), rgba(219, 39, 119, 0.26)) !important;
+        }
+
+        /* ☀️ VERANO TROPICAL */
+        body.theme-summer::before {
+            background-color: #04131c;
+            background-image:
+                radial-gradient(ellipse at 18% 14%, rgba(251, 146, 60, 0.24) 0%, transparent 52%),
+                radial-gradient(ellipse at 84% 78%, rgba(6, 182, 212, 0.24) 0%, transparent 55%),
+                radial-gradient(circle at 52% 45%, rgba(250, 204, 21, 0.12) 0%, transparent 58%);
+        }
+        body.theme-summer .astral-text-effect {
+            background: linear-gradient(to right, #fef08a 0%, #fb923c 30%, #22d3ee 65%, #34d399 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        body.theme-summer .neon-card-wrapper::after {
+            background: linear-gradient(135deg, rgba(251, 146, 60, 0.6), rgba(34, 211, 238, 0.55), rgba(250, 204, 21, 0.55));
+        }
+        body.theme-summer .tab-active {
+            border-color: rgba(251, 146, 60, 0.65) !important;
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.3), rgba(6, 182, 212, 0.28)) !important;
+        }
+
+        /* 🇳🇮 FIESTAS PATRIAS (AZUL Y BLANCO) */
+        body.theme-patrias::before {
+            background-color: #030d21;
+            background-image:
+                radial-gradient(ellipse at 15% 15%, rgba(37, 99, 235, 0.28) 0%, transparent 54%),
+                radial-gradient(ellipse at 85% 80%, rgba(56, 189, 248, 0.22) 0%, transparent 54%),
+                radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.12) 0%, transparent 58%);
+        }
+        body.theme-patrias .astral-text-effect {
+            background: linear-gradient(to right, #38bdf8 0%, #ffffff 35%, #2563eb 65%, #ffffff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        body.theme-patrias .neon-card-wrapper::after {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.7), rgba(255, 255, 255, 0.45), rgba(56, 189, 248, 0.7));
+        }
+
+        /* 🎃 HALLOWEEN */
+        body.theme-halloween::before {
+            background-color: #0c0612;
+            background-image:
+                radial-gradient(ellipse at 16% 16%, rgba(249, 115, 22, 0.24) 0%, transparent 52%),
+                radial-gradient(ellipse at 84% 80%, rgba(147, 51, 234, 0.26) 0%, transparent 55%),
+                radial-gradient(circle at 50% 50%, rgba(132, 204, 22, 0.08) 0%, transparent 55%);
+        }
+        body.theme-halloween .astral-text-effect {
+            background: linear-gradient(to right, #fb923c 0%, #f97316 30%, #c084fc 65%, #a3e635 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        body.theme-halloween .neon-card-wrapper::after {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.68), rgba(168, 85, 247, 0.6), rgba(163, 230, 53, 0.45));
+        }
+        body.theme-halloween .tab-active {
+            border-color: rgba(249, 115, 22, 0.7) !important;
+            text-shadow: 0 0 12px rgba(251, 146, 60, 0.85);
+            background: linear-gradient(135deg, rgba(234, 88, 12, 0.32), rgba(126, 34, 206, 0.3)) !important;
+        }
+
         @page {
             size: auto;
             margin: 8mm;
@@ -388,6 +581,8 @@
             #raffle-wheel-modal,
             #image-viewer-modal,
             #currency-calculator-modal,
+            #seasonal-particles-canvas,
+            #seasonal-garland,
             #invoice-print-controls,
             #transaction-modal-controls,
             .no-print {
@@ -511,8 +706,10 @@
     </style>
 </head>
 <body>
+<!-- Lienzo ligero de partículas por estación (nieve, destellos, corazones, etc.) -->
+<canvas id="seasonal-particles-canvas" class="no-print" aria-hidden="true"></canvas>
 
-<div id="app" class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-950">
+<div id="app" class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-950 relative z-20">
     <!-- Encabezado Principal Ultra-Premium y Responsivo -->
     <header class="bg-slate-950/80 backdrop-blur-xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.5)] sticky top-0 z-30">
         <div class="container mx-auto max-w-7xl px-3 py-2.5 sm:px-6 sm:py-3.5 flex flex-wrap justify-between items-center gap-2">
@@ -521,7 +718,10 @@
                     <img id="app-logo-display" src="https://placehold.co/100x100/161b22/60a5fa?text=AN" alt="Logo" class="h-9 w-9 sm:h-11 sm:w-11 rounded-full object-cover hidden ring-2 ring-cyan-400/50 shadow-[0_0_15px_rgba(0,242,254,0.3)]" onerror="this.onerror=null; this.src='https://placehold.co/100x100/161b22/60a5fa?text=Logo';">
                 </div>
                 <div class="truncate">
-                    <h1 id="app-title-display" class="text-lg sm:text-2xl md:text-3xl font-extrabold astral-text-effect tracking-tight truncate">🌌 ASTRAL NEXUS</h1>
+                    <div class="flex items-center gap-2">
+                        <h1 id="app-title-display" class="text-lg sm:text-2xl md:text-3xl font-extrabold astral-text-effect tracking-tight truncate">🌌 ASTRAL NEXUS</h1>
+                        <span id="seasonal-header-badge" class="hidden flex-shrink-0 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider border backdrop-blur-md shadow-sm"></span>
+                    </div>
                     <p class="hidden sm:block text-[10px] text-cyan-400/80 font-mono uppercase tracking-[0.2em] -mt-1">Centro Digital & Multiservicios</p>
                 </div>
             </div>
@@ -597,6 +797,8 @@
                 </button>
             </div>
         </div>
+        <!-- Decoración festiva superior (luces navideñas / estrellas / corazones según temporada) -->
+        <div id="seasonal-garland" class="no-print" aria-hidden="true"></div>
     </header>
 
     <!-- Área de Contenido Principal -->
@@ -2045,6 +2247,60 @@
                         </button>
                     </div>
 
+                    <!-- NUEVA SECCIÓN: DISEÑO DINÁMICO POR ESTACIÓN Y TEMPORADAS -->
+                    <div class="mt-6 p-6 bg-slate-800/60 rounded-xl shadow-xl border border-amber-500/40 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-xl font-semibold text-amber-300 flex items-center gap-2">
+                                <i data-lucide="sparkles" class="w-6 h-6 text-amber-400"></i> 🎨 Diseño por Estación y Temporadas
+                            </h3>
+                            <span id="admin-seasonal-active-badge" class="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-950/80 text-amber-300 border border-amber-500/40">Detectando...</span>
+                        </div>
+                        <p class="text-sm text-gray-400">
+                            Cambia el ambiente visual de toda la tienda según la época del año (colores, guirnaldas y partículas animadas). En modo <strong>Automático</strong>, la página cambia sola según el calendario (ej: Navidad en diciembre).
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                            <div>
+                                <label class="text-xs text-slate-400 uppercase font-bold mb-1.5 block">Temporada / Diseño Activo</label>
+                                <select id="seasonal-theme-select" onchange="window.previewSeasonalTheme(this.value)" class="w-full p-3 rounded-lg bg-slate-900 border border-slate-700 text-white focus:border-amber-400 outline-none text-sm font-semibold">
+                                    <option value="auto">🤖 Automático según Fecha del Calendario</option>
+                                    <option value="cosmic">🌌 Cósmico Original (Estándar)</option>
+                                    <option value="christmas">🎄 Navidad (Nieve, Luces, Rojo/Verde/Oro)</option>
+                                    <option value="newyear">🎆 Año Nuevo (Destellos Dorados y Fiesta)</option>
+                                    <option value="valentine">💘 San Valentín (Corazones y Brillo Rosa)</option>
+                                    <option value="summer">☀️ Verano Tropical (Sol, Turquesa y Ámbar)</option>
+                                    <option value="patrias">🇳🇮 Fiestas Patrias (Azul y Blanco)</option>
+                                    <option value="halloween">🎃 Halloween (Naranja, Púrpura y Místico)</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2.5 flex flex-col justify-center bg-slate-900/70 p-3.5 rounded-xl border border-slate-700/70">
+                                <label class="flex items-center justify-between gap-2 text-xs font-semibold text-slate-200 cursor-pointer">
+                                    <span>❄️ Activar partículas animadas (nieve, brillos...)</span>
+                                    <input type="checkbox" id="seasonal-effects-toggle" onchange="window.previewSeasonalTheme()" checked class="w-4 h-4 rounded bg-slate-800 border-slate-600 text-amber-500">
+                                </label>
+                                <label class="flex items-center justify-between gap-2 text-xs font-semibold text-slate-200 cursor-pointer">
+                                    <span>✨ Mostrar guirnalda / insignia festiva en encabezado</span>
+                                    <input type="checkbox" id="seasonal-decor-toggle" onchange="window.previewSeasonalTheme()" checked class="w-4 h-4 rounded bg-slate-800 border-slate-600 text-amber-500">
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Botones de Vista Previa Rápida -->
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <button type="button" onclick="window.previewSeasonalTheme('christmas', true)" class="px-3 py-1.5 rounded-lg bg-red-950/70 hover:bg-red-800/80 border border-red-500/40 text-xs font-bold text-red-200 transition">🎄 Navidad</button>
+                            <button type="button" onclick="window.previewSeasonalTheme('newyear', true)" class="px-3 py-1.5 rounded-lg bg-amber-950/70 hover:bg-amber-800/80 border border-amber-500/40 text-xs font-bold text-amber-200 transition">🎆 Año Nuevo</button>
+                            <button type="button" onclick="window.previewSeasonalTheme('valentine', true)" class="px-3 py-1.5 rounded-lg bg-pink-950/70 hover:bg-pink-800/80 border border-pink-500/40 text-xs font-bold text-pink-200 transition">💘 San Valentín</button>
+                            <button type="button" onclick="window.previewSeasonalTheme('summer', true)" class="px-3 py-1.5 rounded-lg bg-cyan-950/70 hover:bg-cyan-800/80 border border-cyan-500/40 text-xs font-bold text-cyan-200 transition">☀️ Verano</button>
+                            <button type="button" onclick="window.previewSeasonalTheme('patrias', true)" class="px-3 py-1.5 rounded-lg bg-blue-950/70 hover:bg-blue-800/80 border border-blue-500/40 text-xs font-bold text-blue-200 transition">🇳🇮 Patrias</button>
+                            <button type="button" onclick="window.previewSeasonalTheme('halloween', true)" class="px-3 py-1.5 rounded-lg bg-purple-950/70 hover:bg-purple-800/80 border border-purple-500/40 text-xs font-bold text-purple-200 transition">🎃 Halloween</button>
+                            <button type="button" onclick="window.previewSeasonalTheme('cosmic', true)" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-300 transition">🌌 Original</button>
+                        </div>
+
+                        <button type="button" onclick="window.saveSeasonalThemeConfig()" class="w-full p-3 bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 text-white font-bold rounded-lg transition shadow-lg flex items-center justify-center gap-2">
+                            <i data-lucide="save" class="w-4 h-4"></i> Guardar Diseño de Temporada para Todos
+                        </button>
+                    </div>
+
                     <!-- NUEVA SECCIÓN: NOTIFICACIONES POR CORREO PARA ADMINISTRADORES -->
                     <div class="mt-6 p-6 bg-slate-800/60 rounded-xl shadow-xl border border-cyan-500/40 space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -3253,7 +3509,7 @@
     let catalogSyncedFromFirestore = false;
     let pendingAdminCatalogRerender = false;
     let lastCatalogMeta = { version: 0, sizeKB: 0, fromCache: false, hasPendingWrites: false };
-    let adminConfig = { nexusValueInCS: 35, adminPass: 'admin123', nexusEnabled: true, ivaPercentage: 15, currencySymbol: 'C$', maintenanceMode: false, dailyChestEnabled: true, dailyChestMin: 1, dailyChestMax: 5, p2pEnabled: true, p2pNexusFeeType: 'percent', p2pNexusFeeValue: 5, p2pBalanceFeeType: 'percent', p2pBalanceFeeValue: 5, emailNotificationsEnabled: true, emailNotifyOnlyRecharges: false, adminNotificationEmails: 'astralnexusmultiservicios@gmail.com', dbProtectionLock: false, lastExternalBackupAt: null };
+    let adminConfig = { nexusValueInCS: 35, adminPass: 'admin123', nexusEnabled: true, ivaPercentage: 15, currencySymbol: 'C$', maintenanceMode: false, dailyChestEnabled: true, dailyChestMin: 1, dailyChestMax: 5, p2pEnabled: true, p2pNexusFeeType: 'percent', p2pNexusFeeValue: 5, p2pBalanceFeeType: 'percent', p2pBalanceFeeValue: 5, emailNotificationsEnabled: true, emailNotifyOnlyRecharges: false, adminNotificationEmails: 'astralnexusmultiservicios@gmail.com', dbProtectionLock: false, lastExternalBackupAt: null, seasonalTheme: 'auto', seasonalEffectsEnabled: true, seasonalDecorEnabled: true };
     let shoppingCart = {};
     let posCart = {}; 
     let posClient = null; 
@@ -13385,6 +13641,11 @@
         setVal('announcement-message', adminConfig.announcementMessage || '');
         setVal('announcement-color', adminConfig.announcementColor || 'blue');
 
+        setVal('seasonal-theme-select', adminConfig.seasonalTheme || 'auto');
+        setChk('seasonal-effects-toggle', adminConfig.seasonalEffectsEnabled !== false);
+        setChk('seasonal-decor-toggle', adminConfig.seasonalDecorEnabled !== false);
+        window.applySeasonalTheme();
+
         setChk('email-notif-enabled-toggle', adminConfig.emailNotificationsEnabled !== false);
         setChk('email-notif-only-recharges-toggle', Boolean(adminConfig.emailNotifyOnlyRecharges));
         setVal('admin-notification-emails', adminConfig.adminNotificationEmails || 'astralnexusmultiservicios@gmail.com');
@@ -13436,6 +13697,295 @@
         };
         banner.className = `mb-5 rounded-2xl p-3.5 sm:p-4 shadow-lg flex items-center justify-between transition-all duration-300 ${palette[adminConfig.announcementColor] || palette.blue}`;
         textEl.textContent = adminConfig.announcementMessage;
+    };
+
+    // --- MOTOR DE DISEÑO POR ESTACIÓN Y TEMPORADAS (AUTO POR CALENDARIO + CONTROL ADMIN) ---
+    const SEASONAL_THEMES_META = {
+        cosmic: { label: '🌌 Cósmico Original', badge: '', badgeClass: '', bulbs: [] },
+        christmas: {
+            label: '🎄 Navidad',
+            badge: '🎄 Feliz Navidad',
+            badgeClass: 'bg-red-950/90 text-amber-300 border-amber-400/50',
+            bulbs: ['#ef4444', '#22c55e', '#facc15', '#38bdf8', '#f43f5e', '#fde047']
+        },
+        newyear: {
+            label: '🎆 Año Nuevo',
+            badge: '🎆 Feliz Año Nuevo',
+            badgeClass: 'bg-amber-950/90 text-yellow-200 border-yellow-400/50',
+            bulbs: ['#facc15', '#fef08a', '#f59e0b', '#e879f9', '#38bdf8']
+        },
+        valentine: {
+            label: '💘 San Valentín',
+            badge: '💘 Mes del Amor',
+            badgeClass: 'bg-rose-950/90 text-pink-200 border-rose-400/50',
+            bulbs: ['#f43f5e', '#ec4899', '#fda4af', '#f0abfc']
+        },
+        summer: {
+            label: '☀️ Verano Tropical',
+            badge: '☀️ Temporada Verano',
+            badgeClass: 'bg-orange-950/90 text-amber-200 border-orange-400/50',
+            bulbs: ['#fb923c', '#facc15', '#22d3ee', '#34d399']
+        },
+        patrias: {
+            label: '🇳🇮 Fiestas Patrias',
+            badge: '🇳🇮 Mes Patrio',
+            badgeClass: 'bg-blue-950/90 text-sky-200 border-sky-400/50',
+            bulbs: ['#2563eb', '#ffffff', '#38bdf8', '#ffffff']
+        },
+        halloween: {
+            label: '🎃 Halloween',
+            badge: '🎃 Especial Halloween',
+            badgeClass: 'bg-purple-950/90 text-orange-300 border-orange-500/50',
+            bulbs: ['#f97316', '#a855f7', '#a3e635', '#fb923c']
+        }
+    };
+
+    const seasonalParticlesState = {
+        theme: 'cosmic',
+        enabled: true,
+        rafId: null,
+        particles: [],
+        listenersAttached: false
+    };
+
+    const detectSeasonByDate = (dateObj = new Date()) => {
+        const m = dateObj.getMonth() + 1; // 1-12
+        const d = dateObj.getDate();
+        if (m === 12 && d <= 28) return 'christmas';
+        if ((m === 12 && d >= 29) || (m === 1 && d <= 6)) return 'newyear';
+        if (m === 2 && d <= 18) return 'valentine';
+        if ((m === 3 && d >= 15) || (m === 4 && d <= 30)) return 'summer';
+        if (m === 9 && d <= 16) return 'patrias';
+        if ((m === 10 && d >= 15) || (m === 11 && d <= 2)) return 'halloween';
+        return 'cosmic';
+    };
+
+    const stopSeasonalParticles = () => {
+        if (seasonalParticlesState.rafId) {
+            cancelAnimationFrame(seasonalParticlesState.rafId);
+            seasonalParticlesState.rafId = null;
+        }
+        const canvas = document.getElementById('seasonal-particles-canvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    };
+
+    const startSeasonalParticles = (themeKey, enabled) => {
+        stopSeasonalParticles();
+        seasonalParticlesState.theme = themeKey;
+        seasonalParticlesState.enabled = enabled;
+
+        if (!enabled || themeKey === 'cosmic') return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const canvas = document.getElementById('seasonal-particles-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const resizeCanvas = () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        };
+        resizeCanvas();
+
+        if (!seasonalParticlesState.listenersAttached) {
+            seasonalParticlesState.listenersAttached = true;
+            window.addEventListener('resize', () => {
+                if (seasonalParticlesState.rafId) {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                }
+            });
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    if (seasonalParticlesState.rafId) {
+                        cancelAnimationFrame(seasonalParticlesState.rafId);
+                        seasonalParticlesState.rafId = null;
+                    }
+                } else if (seasonalParticlesState.enabled && seasonalParticlesState.theme !== 'cosmic' && !seasonalParticlesState.rafId) {
+                    startSeasonalParticles(seasonalParticlesState.theme, true);
+                }
+            });
+        }
+
+        const count = window.innerWidth < 640 ? 28 : 48;
+        const makeParticle = (randomY = true) => {
+            const base = {
+                x: Math.random() * canvas.width,
+                y: randomY ? Math.random() * canvas.height : (themeKey === 'summer' || themeKey === 'valentine' ? canvas.height + 15 : -15),
+                r: 1.8 + Math.random() * 3.4,
+                vx: (Math.random() - 0.5) * 0.6,
+                vy: 0.55 + Math.random() * 1.15,
+                phase: Math.random() * Math.PI * 2,
+                alpha: 0.35 + Math.random() * 0.55
+            };
+            if (themeKey === 'newyear') {
+                const cols = ['#facc15', '#fef08a', '#fb923c', '#38bdf8', '#f0abfc'];
+                base.color = cols[Math.floor(Math.random() * cols.length)];
+                base.vy = 0.6 + Math.random() * 1.2;
+            } else if (themeKey === 'valentine') {
+                const cols = ['#fb7185', '#f43f5e', '#f472b6', '#fda4af'];
+                base.color = cols[Math.floor(Math.random() * cols.length)];
+                base.vy = -(0.45 + Math.random() * 0.9);
+                base.r = 4 + Math.random() * 4.5;
+            } else if (themeKey === 'summer') {
+                const cols = ['#fde047', '#fb923c', '#22d3ee', '#67e8f9'];
+                base.color = cols[Math.floor(Math.random() * cols.length)];
+                base.vy = -(0.35 + Math.random() * 0.75);
+                base.r = 2.5 + Math.random() * 4;
+            } else if (themeKey === 'patrias') {
+                const cols = ['#38bdf8', '#ffffff', '#60a5fa'];
+                base.color = cols[Math.floor(Math.random() * cols.length)];
+            } else if (themeKey === 'halloween') {
+                const cols = ['#f97316', '#c084fc', '#a3e635'];
+                base.color = cols[Math.floor(Math.random() * cols.length)];
+                base.vy = 0.35 + Math.random() * 0.85;
+            } else {
+                base.color = '#ffffff';
+            }
+            return base;
+        };
+
+        seasonalParticlesState.particles = Array.from({ length: count }, () => makeParticle(true));
+
+        const drawHeart = (x, y, size) => {
+            ctx.beginPath();
+            ctx.moveTo(x, y + size * 0.3);
+            ctx.bezierCurveTo(x - size, y - size * 0.4, x - size * 0.5, y - size * 1.2, x, y - size * 0.45);
+            ctx.bezierCurveTo(x + size * 0.5, y - size * 1.2, x + size, y - size * 0.4, x, y + size * 0.3);
+            ctx.fill();
+        };
+
+        const drawSpark = (x, y, size) => {
+            ctx.beginPath();
+            ctx.moveTo(x, y - size * 1.6);
+            ctx.lineTo(x + size * 0.45, y - size * 0.45);
+            ctx.lineTo(x + size * 1.6, y);
+            ctx.lineTo(x + size * 0.45, y + size * 0.45);
+            ctx.lineTo(x, y + size * 1.6);
+            ctx.lineTo(x - size * 0.45, y + size * 0.45);
+            ctx.lineTo(x - size * 1.6, y);
+            ctx.lineTo(x - size * 0.45, y - size * 0.45);
+            ctx.closePath();
+            ctx.fill();
+        };
+
+        const renderFrame = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const p of seasonalParticlesState.particles) {
+                p.phase += 0.02;
+                p.x += p.vx + Math.sin(p.phase) * 0.35;
+                p.y += p.vy;
+
+                if (p.vy > 0 && p.y > canvas.height + 20) {
+                    p.y = -15;
+                    p.x = Math.random() * canvas.width;
+                } else if (p.vy < 0 && p.y < -20) {
+                    p.y = canvas.height + 15;
+                    p.x = Math.random() * canvas.width;
+                }
+                if (p.x < -20) p.x = canvas.width + 15;
+                if (p.x > canvas.width + 20) p.x = -15;
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha * (0.7 + 0.3 * Math.sin(p.phase * 1.6));
+                ctx.fillStyle = p.color;
+
+                if (themeKey === 'valentine') {
+                    drawHeart(p.x, p.y, p.r);
+                } else if (themeKey === 'newyear' || themeKey === 'patrias') {
+                    drawSpark(p.x, p.y, p.r);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+            seasonalParticlesState.rafId = requestAnimationFrame(renderFrame);
+        };
+
+        seasonalParticlesState.rafId = requestAnimationFrame(renderFrame);
+    };
+
+    window.applySeasonalTheme = (overrideTheme = null, overrideEffects = null, overrideDecor = null) => {
+        const configured = overrideTheme || adminConfig.seasonalTheme || 'auto';
+        const resolved = configured === 'auto' ? detectSeasonByDate() : (SEASONAL_THEMES_META[configured] ? configured : 'cosmic');
+        const effectsEnabled = overrideEffects !== null ? Boolean(overrideEffects) : (adminConfig.seasonalEffectsEnabled !== false);
+        const decorEnabled = overrideDecor !== null ? Boolean(overrideDecor) : (adminConfig.seasonalDecorEnabled !== false);
+
+        const body = document.body;
+        Object.keys(SEASONAL_THEMES_META).forEach(k => body.classList.remove(`theme-${k}`));
+        body.classList.add(`theme-${resolved}`);
+
+        const meta = SEASONAL_THEMES_META[resolved] || SEASONAL_THEMES_META.cosmic;
+
+        // Insignia festiva en el encabezado
+        const headerBadge = document.getElementById('seasonal-header-badge');
+        if (headerBadge) {
+            if (decorEnabled && meta.badge) {
+                headerBadge.textContent = meta.badge;
+                headerBadge.className = `flex-shrink-0 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider border backdrop-blur-md shadow-sm ${meta.badgeClass}`;
+            } else {
+                headerBadge.classList.add('hidden');
+            }
+        }
+
+        // Guirnalda de luces / destellos bajo el encabezado
+        const garland = document.getElementById('seasonal-garland');
+        if (garland) {
+            if (decorEnabled && meta.bulbs && meta.bulbs.length > 0) {
+                const bulbCount = window.innerWidth < 640 ? 14 : 26;
+                garland.innerHTML = Array.from({ length: bulbCount }, (_, i) => {
+                    const col = meta.bulbs[i % meta.bulbs.length];
+                    const delay = ((i % 6) * 0.28).toFixed(2);
+                    return `<span class="seasonal-bulb" style="background:${col}; box-shadow: 0 0 10px ${col}, 0 0 18px ${col}; animation-delay:${delay}s;"></span>`;
+                }).join('');
+                garland.classList.add('active');
+            } else {
+                garland.classList.remove('active');
+                garland.innerHTML = '';
+            }
+        }
+
+        // Etiqueta informativa en Admin → Configuración
+        const adminBadge = document.getElementById('admin-seasonal-active-badge');
+        if (adminBadge) {
+            adminBadge.textContent = configured === 'auto' ? `Auto → ${meta.label}` : `Manual: ${meta.label}`;
+        }
+
+        startSeasonalParticles(resolved, effectsEnabled);
+    };
+
+    window.previewSeasonalTheme = (themeValue = null, syncDropdown = false) => {
+        const sel = document.getElementById('seasonal-theme-select');
+        if (syncDropdown && sel && themeValue) sel.value = themeValue;
+        const chosen = themeValue || sel?.value || 'auto';
+        const fx = document.getElementById('seasonal-effects-toggle')?.checked ?? true;
+        const decor = document.getElementById('seasonal-decor-toggle')?.checked ?? true;
+        window.applySeasonalTheme(chosen, fx, decor);
+    };
+
+    window.saveSeasonalThemeConfig = async () => {
+        const seasonalTheme = document.getElementById('seasonal-theme-select')?.value || 'auto';
+        const seasonalEffectsEnabled = document.getElementById('seasonal-effects-toggle')?.checked ?? true;
+        const seasonalDecorEnabled = document.getElementById('seasonal-decor-toggle')?.checked ?? true;
+        try {
+            await setDoc(doc(db, COLLECTIONS.SETTINGS, 'adminConfig'), {
+                seasonalTheme,
+                seasonalEffectsEnabled,
+                seasonalDecorEnabled
+            }, { merge: true });
+            window.applySeasonalTheme(seasonalTheme, seasonalEffectsEnabled, seasonalDecorEnabled);
+            const resolved = seasonalTheme === 'auto' ? detectSeasonByDate() : seasonalTheme;
+            const meta = SEASONAL_THEMES_META[resolved] || SEASONAL_THEMES_META.cosmic;
+            window.showModal("🎨 Diseño de Temporada Guardado", `La tienda ahora muestra el diseño <strong>${meta.label}</strong> (${seasonalTheme === 'auto' ? 'modo Automático por calendario' : 'fijado manualmente'}) para todos los clientes.`);
+        } catch (e) {
+            window.showModal("Error", "No se pudo guardar el diseño de temporada: " + e.message);
+        }
     };
 
     window.updateNexusRate = async () => {
@@ -14995,6 +15545,7 @@
                 if (refParam.length >= 3) window.pendingUrlReferralCode = refParam;
             } catch (e) {}
             window.applyPrivacyModeUI();
+            window.applySeasonalTheme();
 
             // Permitir iniciar sesión al presionar Enter en el formulario de acceso
             ['client-email-input', 'client-password-input'].forEach(inputId => {
